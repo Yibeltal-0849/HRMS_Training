@@ -1,0 +1,110 @@
+<div class="card">
+    <div class="card-body center-cent ">
+        <!-- form -->
+        <div clas="center-cent">
+            <h4 translate  >Register Training</h4>
+            <div class="col-md-6 ">
+            <form [formGroup]="AddTraining"   >
+                <!-- Bid Result ID -->
+                <div class="form-group row mt-2 ">
+                    <label for="training_ID" hidden class="col-sm-4 col-form-label col-form-label-sm" translate>Training ID</label>
+                    <div class="col-sm-8">
+                        <input type="text" hidden class="form-control form-control-sm" id="training_ID" formControlName="training_ID" readonly>
+                    </div>
+                </div>
+    
+                <!-- Bid ID -->
+                <div class="form-group row mt-2">
+                    <label for="training_Name" class="col-sm-4 col-form-label col-form-label-sm" translate>Training Name</label>
+                    <div class="col-sm-8">
+                        <input type="text" class="form-control form-control-sm" id="training_Name" formControlName="training_Name"> 
+                    </div>
+                </div>
+    
+                <!-- Bid Detail ID -->
+    
+                <div class="form-group row mt-2">
+                    <label for="training_Hour" class="col-sm-4 col-form-label col-form-label-sm" translate>Training Hour</label>
+                    <div class="col-sm-8">
+                        <input type="number" placeholder="1.0" step="0.01" class="form-control form-control-sm" id="training_Hour" formControlName="training_Hour"> 
+                    </div>
+                </div>
+    
+                <!-- Technical Score -->
+    
+                <div class="form-group row mt-2">
+                    <label for="description" class="col-sm-4 col-form-label col-form-label-sm" translate>Description</label>
+                    <div class="col-sm-8">
+                        <textarea class="form-control" id="remark" rows="3" id="description" formControlName="description"></textarea>
+                    </div>
+                </div>
+    
+                <!-- Financial Score -->
+                <div class="form-group row mt-2">
+                    <label for="pass_Point" class="col-sm-4 col-form-label col-form-label-sm" translate>Pass Point</label>
+                    <div class="col-sm-8">
+                        <input type="number" placeholder="1.0" step="0.01" class="form-control form-control-sm" id="pass_Point" formControlName="pass_Point">
+                    </div>
+                </div>
+    
+                <!-- Approved -->
+                <div class="form-group row mt-2">
+                    <label for="is_Active" class="col-sm-4 col-form-label col-form-label-sm" translate>Is Active ?</label>
+                    <div class="col-sm-8">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="is_Active" formControlName="is_Active">
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="float-right">
+                        <button type="button" class="btn btn-primary mr-2" (click)="clearForm()">New</button>
+                        <button type="button"  class="btn btn-save mr-2"  (click)="submitForm()" >{{(operation? 'Update' : 'Save') | translate}}</button>
+                       <p-confirmDialog [style]="{width: '50vw'}"></p-confirmDialog>
+                        <button type="button" class="btn btn-danger" (click)="confirm()" translate>Delete</button>
+                    
+                </div>
+            </form>
+            </div>
+        </div>
+    </div>
+        <!-- table -->
+        <div>
+            <table class="table table-bordered">
+                <thead class="thead-light">
+                    <tr>
+                        <!-- <th scope="col" translate>Training ID</th> -->
+                        <th scope="col" translate>Training Name</th>
+                        <th scope="col" translate>Training Hour</th>
+                        <th scope="col" translate>Description</th>
+                        <th scope="col" translate>Pass Point</th>
+                        <th scope="col" translate>Is Active</th>
+                        <th>  
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let train of TrainList | paginate: {itemsPerPage: 2, 
+                        currentPage: p, id:'p'}; let i=index" class="onhover" >
+                        <!-- <td>{{ train.training_ID}}</td> -->
+                        <td>{{ train.training_Name}}</td>
+                        <td>{{ train.training_Hour}}</td>
+                        <td>{{ train.description}}</td>
+                        <td>{{ train.pass_Point}}</td>
+                        <td>{{ train.is_Active}}</td>
+                        <td>
+                            <button type="button" class="btn btn-primary mr-1" (click)="editItems(train.training_ID)" translate>Select</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div style="text-align: center">
+                <div class="row">
+                    <div class="col-md-6">
+                        <pagination-controls (pageChange)="p=$event" id="p"></pagination-controls>
+                    </div>
+                
+                </div>
+               
+        </div>
+</div>

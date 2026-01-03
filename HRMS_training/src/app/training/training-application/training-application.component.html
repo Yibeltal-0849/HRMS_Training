@@ -1,0 +1,215 @@
+<div class="card">
+    <div class="card-body table-responsive">
+        <table class="table table-bordered">
+            <thead class="thead-light">
+                <tr>
+                    <!-- <th scope="col" translate>Training Planned ID</th> -->
+                    <!-- <th scope="col" translate>Training ID</th> -->
+                    <th scope="col" translate>Application Start Date</th>
+                    <th scope="col" translate>Application End Date</th>
+                    <th scope="col" translate>Training Start Date</th>
+                    <th scope="col" translate>Training End Date</th>
+                    <th scope="col" translate>Start Hour</th>
+                    <th scope="col" translate>End Hour</th>
+                    <th scope="col" translate>Training Provider ID</th>
+                    <th scope="col" translate>Training Provider Name</th>
+                    <th scope="col" translate>Location</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let plan of trainPlan | paginate: {id:'p',itemsPerPage: 6,  
+                    currentPage: p}; let i=index" class="onhover" (click)="ClickedRow(i)"
+                    [class.active]="i == HighlightRow">
+                    <!-- <td (click)="setPlanId(plan.training_ID,plan.training_Planed_ID)">{{ plan.training_Planed_ID }}</td>
+                    <td (click)="setPlanId(plan.training_ID,plan.training_Planed_ID)">{{ plan.training_ID }}</td> -->
+                    <td (click)="setPlanId(plan.training_ID,plan.training_Planed_ID)">{{ plan.application_Start_Date |
+                        date:'MM/dd/yyyy' }}</td>
+                    <td (click)="setPlanId(plan.training_ID,plan.training_Planed_ID)">{{ plan.application_End_Date |
+                        date:'MM/dd/yyyy'}}</td>
+                    <td (click)="setPlanId(plan.training_ID,plan.training_Planed_ID)">{{ plan.training_Start_Date |
+                        date:'MM/dd/yyyy' }}</td>
+                    <td (click)="setPlanId(plan.training_ID,plan.training_Planed_ID)">{{ plan.training_End_Date |
+                        date:'MM/dd/yyyy' }}</td>
+                    <td (click)="setPlanId(plan.training_ID,plan.training_Planed_ID)">{{ plan.start_Hour }}</td>
+                    <td (click)="setPlanId(plan.training_ID,plan.training_Planed_ID)">{{ plan.end_Hour }}</td>
+                    <td (click)="setPlanId(plan.training_ID,plan.training_Planed_ID)">{{ plan.training_Provider_ID }}
+                    </td>
+                    <td (click)="setPlanId(plan.training_ID,plan.training_Planed_ID)">{{ plan.training_Provider_Name }}
+                    </td>
+                    <td (click)="setPlanId(plan.training_ID,plan.training_Planed_ID)">{{ plan.location }}</td>
+                </tr>
+            </tbody>
+        </table>
+        <div style="text-align: center"></div>
+        <div class="row">
+            <div class="col-md-6">
+                <pagination-controls (pageChange)="onPageChange($event)"  id="p"></pagination-controls>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <!-- form -->
+        <div *ngIf="openForm">
+            <h4 translate>Training Application</h4>
+            <hr>
+            <form [formGroup]="AddTrainingApplicaton">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group row mt-2">
+                            <label for="training_Planed_ID" hidden="col-sm-4 col-form-label col-form-label-sm"
+                                translate>Training Planned ID</label>
+                            <div class="col-sm-8">
+                                <input type="text" hidden class="form-control form-control-sm" id="training_Planed_ID"
+                                    formControlName="training_Planed_ID" readonly>
+                            </div>
+                        </div>
+
+                        <div class="form-group row mt-2">
+                            <label for="employee_ID" hidden class="col-sm-4 col-form-label col-form-label-sm"
+                                translate>Employee ID</label>
+                            <div class="col-sm-8">
+                                <input type="text" hidden class="form-control form-control-sm" id="employee_ID"
+                                    formControlName="employee_ID" readonly>
+                            </div>
+                        </div>
+                        <!-- First Name -->
+
+                        <div class="form-group row mt-2">
+                            <label for="first_Name" class="col-sm-4 col-form-label col-form-label-sm" translate>First
+                                Name</label>
+                            <div class="col-sm-8">
+                                <input type="text" class="form-control form-control-sm" id="first_Name"
+                                    formControlName="first_Name" readonly>
+                            </div>
+                        </div>
+                        <!-- Last Name -->
+
+                        <div class="form-group row mt-2">
+                            <label for="last_Name" class="col-sm-4 col-form-label col-form-label-sm" translate>Last
+                                Name</label>
+                            <div class="col-sm-8">
+                                <input type="text" class="form-control form-control-sm" id="last_Name"
+                                    formControlName="last_Name" readonly>
+                            </div>
+                        </div>
+                        <!-- Your Application -->
+                    <div class="form-group row mt-2 ">
+                            <label for="phone_Number" class="col-sm-4 col-form-label col-form-label-sm" translate>Phone
+                                Number</label>
+                            <div class="col-sm-8">
+                                <input [class.is-invalid]="pnumber.invalid && pnumber.touched" type="text"
+                                    class="form-control form-control-sm" id="phone_Number"
+                                    formControlName="phone_Number">
+                                <div *ngIf="(pnumber.invalid && pnumber.touched) || pnumber.dirty">
+                                    <small *ngIf="pnumber.errors?.['required']" class="text-danger" translate>Phone number
+                                        is required</small>
+                                    <!--question mark(?) is a safe navigation operator-->
+                                    <small *ngIf="pnumber.errors?.['pattern']" class="text-danger" translate>Please provide
+                                        a valid phone number</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="form-group row mt-2">
+                            <label for="your_Application" class="col-sm-4 col-form-label col-form-label-sm"
+                                translate>Your Application</label>
+                            <div class="col-sm-8">
+                                <textarea class="form-control" id="your_Application" rows="3"
+                                    formControlName="your_Application"></textarea>
+
+                            </div>
+                        </div>
+                        <div class="form-group row mt-2">
+                            <label for="end_Date" class="col-sm-4 col-form-label col-form-label-sm" translate>
+                                Application Date</label>
+                            <div class="col-sm-8">
+                                <input type="date" class="form-control form-control-sm" id="end_Date"
+                                    formControlName="end_Date" readonly>
+
+                            </div>
+                        </div>
+
+                        <!-- Phone Number -->
+                       
+
+                        <!-- Application No -->
+
+                        <div class="form-group row mt-2">
+                            <label for="email" class="col-sm-4 col-form-label col-form-label-sm" translate>Email</label>
+                            <div class="col-sm-8">
+                                <input [class.is-invalid]="Email.invalid && Email.touched" type="email"
+                                    class="form-control form-control-sm" id="email" formControlName="email">
+                                <div *ngIf="(Email.invalid && Email.touched) || Email.dirty">
+                                    <small *ngIf="Email.errors?.['required']" class="text-danger" translate>email is
+                                        required</small>
+                                    <!--question mark(?) is a safe navigation operator-->
+                                    <small *ngIf="Email.errors?.['pattern']" class="text-danger" translate>Please provide a
+                                        valid email address</small>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="float-right">
+                    <div class="col-md-12">
+                        <button class="btn btn-primary mr-2" (click)="clearForm()">New</button>
+                        <button type="button" class="btn btn-save mr-2" (click)="submitForm()"
+                            >{{(operation?'Update':'Save')|translate}}</button>
+                        <p-confirmDialog [style]="{width: '50vw'}"></p-confirmDialog>
+                        <button type="button"  class="btn btn-danger" (click)="confirm()" translate>Delete</button>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+
+        <!-- table -->
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead class="thead-light">
+                    <tr>
+                        <!-- <th scope="col" translate>Employee ID</th> -->
+                        <th scope="col" translate>First Name</th>
+                        <th scope="col" translate>Last Name</th>
+                        <th scope="col" translate>End Date</th>
+                        <th scope="col" translate>Phone No.</th>
+                        <th scope="col" translate>Email</th>
+                        <th scope="col" translate>Is Submitted</th>
+                        <th scope="col" translate>Status</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let pllan of trainApplist |  paginate: {itemsPerPage: 5, 
+                    currentPage: t, id:'t'}; let i=index" class="onhover" (click)="ClickedRow1(i)"
+                        [class.active]="i == HighlightRow1">
+                        <!-- <td (click)="editItems(pllan.training_Planed_ID)">{{pllan.employee_ID}}</td> -->
+                        <td (click)="editItems(pllan.training_Planed_ID)">{{pllan.first_Name}}</td>
+                        <td (click)="editItems(pllan.training_Planed_ID)">{{pllan.last_Name}}</td>
+                        <td (click)="editItems(pllan.training_Planed_ID)">{{pllan.end_Date}}</td>
+                        <td (click)="editItems(pllan.training_Planed_ID)">{{pllan.phone_Number}}</td>
+                        <td (click)="editItems(pllan.training_Planed_ID)">{{pllan.email}}</td>
+                        <td (click)="editItems(pllan.training_Planed_ID)">{{pllan.iS_Submited}}</td>
+                        <td (click)="editItems(pllan.training_Planed_ID)">{{pllan.training_Application_Status}}</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div style="text-align: center">
+                <div class="row">
+                    <div class="col-md-6">
+                        <pagination-controls (pageChange)="onPageChange1($event)" id="t"></pagination-controls>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

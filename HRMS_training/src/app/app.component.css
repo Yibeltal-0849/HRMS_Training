@@ -1,0 +1,17 @@
+.menu a{
+  text-decoration: none;
+  font-size: 18px;
+  padding: 10px;
+}
+.menu{
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 5px;
+}
+.active {
+  /* background-color: yellow; */
+  color: blue;
+}
+.onhover:hover{
+  background-color: gray;
+}

@@ -1,0 +1,47 @@
+<div class="card-body table-responsive">
+   <button type="button" mat-button [mat-dialog-close] class="close-btn" aria-label="Close">
+            <span aria-hidden="true">&times;</span></button>
+    <h4 style="text-align: center;" translate>Innitiative List</h4>
+    <table class="table table-bordered">
+        <thead class="thead-light">
+            <tr>
+              <th><span>Search</span> <input type="text" class="form-control form-control-sm" [placeholder]="'Strategic Goal'|translate"
+                  [(ngModel)]="searchhText" [ngModelOptions]="{standalone: true}" />
+              </th>
+            </tr>
+            <tr>
+                <th scope="col" translate>Strategic No.</th>
+                <th scope="col" translate>Title</th>
+                <th scope="col" translate>Theme</th>
+                <th scope="col" translate>Strategic Goal </th>
+                <th scope="col" translate>Department</th>
+                <th scope="col" translate>Innitiative ID</th>
+            </tr>
+        </thead>
+        <tbody>
+          <tr>
+          
+           <tr *ngFor="let inn of innitiativeList| filter:searchhText | paginate: {itemsPerPage: 4, 
+            currentPage: p, id:'p'}; let i=index" class="onhover" 
+          (click)="ClickedRow(i); setInnID(inn.innitiative_ID)" [class.active]="i == HighlightRow">
+               <td >{{inn.strategy_NO }}</td>
+               <td >{{inn.title }}</td>
+               <td >{{inn.strategic_Theme }}</td>
+               <td >{{inn.department_name }}</td>
+               <td >{{inn.strategic_Goal }}</td>
+               <td >{{inn.innitiative_ID }}</td>
+           </tr>
+        </tbody>
+    </table>
+    <!-- <div class=" float-right">
+        <button type="button" mat-button [mat-dialog-close] translate>Close</button>
+      
+      </div> -->
+      <div class="row">
+        <div class="col-md-8">
+          <pagination-controls (pageChange)="p=$event" id="p"></pagination-controls>
+        </div>
+       
+      </div> 
+    
+</div>

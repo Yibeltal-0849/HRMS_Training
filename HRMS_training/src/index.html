@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title translate>Training</title>
+  <base href="/">
+  <script>
+    (function () {
+      window.history.pushState(null, null, window.location.href);
+      window.onpopstate = function () {
+          window.history.go(1);
+      };
+       window["_UserName"] = "@HttpContext.Current.User.Identity.Name";
+        window["rootPath"] = "http://197.156.93.110/XOKA.eoffice.bpel_Lucy_Dev/api/";
+       window["rootPath2"] = "http://197.156.93.110/XOKA.LucyERP.API_Dev/api/";
+          //window["rootPath2"] = "https://localhost:44376/api/";
+        window["formPath"] = "/xokaerp/DB/";
+
+        window["lang"] = window.location.pathname.split("/")[2];
+        window["phisicalPath"] = "/" + window.location.pathname.split("/")[1] +
+          "/DesktopModules/MVC/Training/Views/Item/assets/assets/i18n/";
+        window["certReportPath"] = "http://localhost:4200/services/3/930d1c20-9e0e-4a50-9eb2-e542fafbad68-1492018535/c800fb16-f961-e111-95d6-00e04c05559b/1d5c730d-50f6-4e54-a853-7b0d635a8f39/2ff8ecb9-b0d3-46e2-8b3e-2085882003b7/698fab1b-07fb-4e63-a2da-096c8847019f/bc52101a-f679-46ee-a16c-601bc04e6be9";
+        window["LetterReportPath"] = "";
+        window["PaymentReportPath"] = "";
+        window["ValidateReportPath"] = "";
+        window["GISURL"] = "https://js.arcgis.com/4.9/";
+
+      if (window.location.pathname !== '/')
+        if (window.location.pathname.split('/')[1] !== 'task' && window.location.pathname.split('/')[1] !== 'service'
+          && window.location.pathname.split('/')[1] !== 'services' && window.location.pathname.split('/')[2] == 'language') {
+        
+          window['_app_base'] = '/' + window.location.pathname.split('/')[1] + '/' + window.location.pathname.split('/')[2]
+           + '/' + window.location.pathname.split('/')[3] + '/' + window.location.pathname.split('/')[4]
+           + '/' + window.location.pathname.split('/')[5] + '/' + window.location.pathname.split('/')[6]
+        }else if(window.location.pathname.split('/')[1] !== 'task' && window.location.pathname.split('/')[1] !== 'service'
+                && window.location.pathname.split('/')[1] !== 'services'){
+                  window["_app_base"] =
+                    "/" + window.location.pathname.split("/")[1] +
+                    "/" + window.location.pathname.split("/")[2] +
+                    "/" + window.location.pathname.split("/")[3] +
+                    "/" + window.location.pathname.split("/")[4] +
+                    "/" + window.location.pathname.split("/")[5];
+        }
+
+      //if it is still not working comment all the above code, and un comment the below code.
+      // window['_app_base'] ='xokaswcms/my-tasks';
+         window['formPath'] ='http://lucyerp.com.et/xokaerp/DB/';
+    })();
+    </script>
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>

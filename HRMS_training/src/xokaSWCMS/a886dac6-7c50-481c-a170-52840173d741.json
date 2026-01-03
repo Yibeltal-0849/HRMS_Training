@@ -1,0 +1,22 @@
+{
+    "pages": [
+     {
+      "name": "page1",
+      "elements": [
+       {
+        "type": "radiogroup",
+        "name": "የግዚ ጥያቄውን አጽድቀዋል?/Do you approve the Purchase Request?",
+        "isRequired": true,
+        "choices": [
+         "አጽድቄያለሁ/yes i approved",
+         "አላጸደኩም/No i did not approved"
+        ]
+       },
+       {
+        "type": "comment",
+        "name": "አስተያየት/Remark"
+       }
+      ]
+     }
+    ]
+   }

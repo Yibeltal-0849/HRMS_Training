@@ -1,0 +1,69 @@
+{
+    "pages": [
+     {
+      "name": "page1",
+      "elements": [
+       {
+        "type": "text",
+        "name": "የተረከበበት ቀን/submission Date",
+        "isRequired": true,
+        "inputType": "date"
+       },
+       {
+        "type": "text",
+        "name": "የድርጅቱ ስም/company name",
+        "isRequired": true
+       },
+       {
+        "type": "text",
+        "name": "የጨረታውን ኮንትራት የያዘው ሰው ስም/ Name of contract person for this bid",
+        "title": "የጨረታውን ኮንትራት የያዘው ሰው ስም/Name of contract person for this bid"
+       },
+       {
+        "type": "text",
+        "name": "የሎት ቁጥር/lot number",
+        "isRequired": true,
+        "inputType": "number"
+       },
+       {
+        "type": "text",
+        "name": "የጨረታ ስም/Bid name",
+        "isRequired": true
+       },
+       {
+        "type": "text",
+        "name": "የጨረታ ቁጥር/Bid number",
+        "isRequired": true,
+        "inputType": "number"
+       },
+       {
+        "type": "file",
+        "name": "ቴክኒካል ሰነዶች/Technical Document",
+        "isRequired": true,
+        "maxSize": 0
+       },
+       {
+        "type": "file",
+        "name": "ፋይናንሽያል ሰነዶች/ financial document",
+        "title": "የፋይናንስ ሰነዶች/ financial document",
+        "maxSize": 0
+       },
+       {
+        "type": "multipletext",
+        "name": "የተጠሪው ዝርዝር መረጃ/Reference contact details ",
+        "isRequired": true,
+        "items": [
+         {
+          "name": "ስም/name",
+          "title": "ስም/name"
+         },
+         {
+          "name": "ስልክ/phone number",
+          "title": "ስልክ/phone number"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }

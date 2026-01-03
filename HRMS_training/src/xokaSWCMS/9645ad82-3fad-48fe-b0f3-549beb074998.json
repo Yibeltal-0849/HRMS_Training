@@ -1,0 +1,83 @@
+{
+    "pages": [
+     {
+      "name": "page1",
+      "elements": [
+       {
+        "type": "text",
+        "name": "ቀን/Auction Date",
+        "inputType": "date"
+       },
+       {
+        "type": "text",
+        "name": "የድርጅቱ ስም/company name",
+        "isRequired": true
+       },
+       {
+        "type": "multipletext",
+        "name": "አድራሻ/Address ",
+        "title": "አድራሻ/Address",
+        "isRequired": true,
+        "items": [
+         {
+          "name": "ከተማ/city",
+          "title": "ከተማ/city"
+         },
+         {
+          "name": "ክ/ከተማ/sub sity",
+          "title": "ክ/ከተማ/sub city"
+         },
+         {
+          "name": "ቀበሌ/kebele",
+          "inputType": "number",
+          "title": "ቀበሌ/kebele"
+         },
+         {
+          "name": "ወረዳ/woreda",
+          "inputType": "number",
+          "title": "ወረዳ/woreda"
+         },
+         {
+          "name": "የቤት ቁጥር/house number",
+          "inputType": "number",
+          "title": "የቤት ቁጥር/house number"
+         },
+         {
+          "name": "ስልክ ቁጥር/phone number",
+          "inputType": "tel",
+          "title": "ስልክ ቁጥር/phone number"
+         },
+         {
+          "name": "ኢሜል/Email",
+          "inputType": "email",
+          "title": "ኢሜል/Email"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "name": "የሎት ቁጥር/lot number",
+        "isRequired": true,
+        "inputType": "number"
+       },
+       {
+        "type": "text",
+        "name": "የጨረታ ስም/Bid name",
+        "isRequired": true
+       },
+       {
+        "type": "text",
+        "name": "የጨረታ ቁጥር/Bid number",
+        "isRequired": true,
+        "inputType": "number"
+       },
+       {
+        "type": "text",
+        "name": "የጨረታ ዋጋ/ maximum bid price",
+        "isRequired": true,
+        "inputType": "number"
+       }
+      ]
+     }
+    ]
+   }

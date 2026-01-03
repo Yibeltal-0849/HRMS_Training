@@ -1,0 +1,412 @@
+<div class="m-3" *ngIf="!loading">
+
+  <div class="p-3 bg-success text-white">
+    <table class="table">
+      <thead>
+      <tr></tr>
+      <tr>
+         <th scope="col" translate> <span translate>Application NO</span> : <span *ngIf="serviceService">{{serviceService.AppNO}}</span></th>
+        <th scope="col" translate> <span translate>Service Name</span> : <span *ngIf="serviceService">{{serviceService.servName}}</span></th>
+     
+      </tr>
+      </thead>
+    </table>
+
+  </div>
+
+  <div class="m-3 row">
+
+    <div class="col-md-12">
+      <!-- <ng-sidebar-container
+        style="height: 100vh">
+        <ng-sidebar [(opened)]="_opened" [mode]="'push'" [closeOnClickOutside]="true"> -->
+<mat-sidenav-container style="height: 100vh;">
+  <mat-sidenav #sidenav [(opened)]="_opened" mode="side" (closedStart)="_opened = false">
+   
+          <div>
+
+            <div>
+              <div class="col-md-12 m-0">
+                <div>
+                  <div *ngIf="serviceService.validated">
+
+                    <div *ngIf="RequerdDocs">
+                      <form #f="ngForm" novalidate name="proform">
+                        <div class="form-group row col-md-12" *ngFor="let RequiredDoc of RequerdDocs; let i = index;">
+                          <label for="File" class="col-md-4 col-form-label">
+                            {{ RequiredDoc.description_en }}
+                          </label>
+                          <div class="col-md-8">
+                            <div>
+              
+                            </div>
+                            <div *ngIf="!RequiredDoc.File">
+                              <p-fileUpload
+                               #fild id="File" name="demo[]" [auto]="true" [customUpload]="true"
+                                (uploadHandler)="upload($event,RequiredDoc,fild)" accept="application/pdf,image/*"
+                                [maxFileSize]="3000000"
+                          [showUploadButton]="true"
+                          [showCancelButton]="false">
+                              </p-fileUpload>
+              
+                            </div>
+                            <div *ngIf="RequiredDoc.File">
+                              <button type="button" class="btn btn-primary" (click)="removeUpload(RequiredDoc)">Remove</button>
+                            </div>
+                            <div *ngIf="RequiredDoc.required">
+                              <input type="hidden" class="form-control" #file="ngModel" [(ngModel)]="RequiredDoc.File"
+                                [name]="RequiredDoc.description_en" id="NumberOfLift" placeholder="Number of Lift" required>
+                              <div *ngIf="file.invalid">
+                                <span class="text-danger">REQUIRED</span>
+                              </div>
+                            </div>
+                            <div *ngIf="RequiredDoc.File">
+                              <div *ngIf="RequiredDoc.fileType !== 'application/pdf'">
+                                <img height="30%" width="30%" [src]="RequiredDoc.File" alt="FileUPloaded" />
+                              </div>
+                              <div *ngIf="RequiredDoc.fileType === 'application/pdf'">
+                                <iframe width="100%" [src]="RequiredDoc.File" alt="FileUPloaded" class="pdf-ifram"></iframe>
+                              </div>
+                              <span>File name: {{ RequiredDoc.fileName }}</span>
+                          </div>
+                        </div>
+                      </div>
+                    
+              </form>
+                    </div>
+                  </div>
+                  <div *ngIf="!serviceService.validated">
+                    <label class="text-warning" translate>Need to save first, to upload files and write post in notes</label>
+                  </div>
+                </div>
+
+                <div class="form-group row col-sm-10 m-0" *ngIf="serviceService.validated">
+                  <label translate>post in note</label>
+                  <textarea class="form-control" style="background: #ffff;" [(ngModel)]="NoteObj.remarks">
+
+                  </textarea>
+                  <button type="button" class="btn btn-primary mr-2" *ngIf="!this.NoteObj.postit_note_code" (click)="addNote()" translate>Save
+                  </button>
+                  <button type="button" class="btn btn-primary mr-2" *ngIf="this.NoteObj.postit_note_code" (click)="saveNote()" translate>Save
+                  </button>
+                  <button type="button" class="btn btn-danger mr-2" *ngIf="this.NoteObj.postit_note_code" (click)="DeleteNote()" translate>Delete
+                  </button>
+                  <button type="button" class="btn btn-primary" *ngIf="this.NoteObj.postit_note_code" (click)="sendNote()" translate><span
+                      class="fa fa-telegram" ></span> Send
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <button type="button" class="mt-5 btn btn-secondary" (click)="_toggleOpened()" translate>Close Upload</button>
+          <div>
+
+          </div>
+        <!-- </ng-sidebar> -->
+        
+         </mat-sidenav>
+        <!-- <div ng-sidebar-content> -->
+          
+  <mat-sidenav-content>
+          <header class="demo-header">
+            <button (click)="_toggleOpened()" type="button" class="demo-header__toggle">Toggle sidebar</button>
+            <span translate>Upload File</span>
+          </header>
+
+          <section class="demo-contents">
+            
+
+            <div>
+
+              <div *ngIf="ID==1;">
+              <app-servy (completed)="saveForm($event)"
+                [formcode]="formcode"
+                [formData]="FormData" >
+              </app-servy>
+              </div>
+              <div *ngIf="ID==2;">
+                <app-training></app-training>
+              </div>
+              <div *ngIf="ID==3;">
+                <app-planned-training></app-planned-training>
+              </div>
+              <div *ngIf="ID==4;">
+                <app-training-application></app-training-application>
+              </div>
+               <div *ngIf="ID==6;">
+                <app-training-approval></app-training-approval>
+              </div>
+              <div *ngIf="ID==5;">
+                <app-form-not-found></app-form-not-found>
+              </div>
+           
+            </div>
+  
+          </section>
+          
+        </mat-sidenav-content>
+        <!-- </div>
+      </ng-sidebar-container> -->
+
+</mat-sidenav-container>
+    </div>
+
+  </div>
+
+  <div class="p-3 border-secondary border-5 bg-secondary text-white h-100 text-center  m-10 mt-10">
+    <button type="button" class="btn btn-primary mr-2" (click)="displayRivew=true;" translate>Review</button>
+    <button type="button" class="btn btn-primary mr-2" (click)="Back()" translate>
+      Back
+    </button>
+    <!-- <span class="dropdown">
+      <button   [disabled]="serviceService.disablefins" type="button" class="btn btn-primary dropdown-toggle mr-2"
+              data-toggle="dropdown" translate>Required Action</button>
+      <span class="dropdown-menu">
+        <a class="dropdown-item" *ngIf="tskTyp!='c800fb16-f961-e111-95d6-00e04c05559b'"
+           (click)="Submit('00000000-0000-0000-0000-000000000000')">Submit/ላከው</a>
+        <span *ngIf="tskTyp=='c800fb16-f961-e111-95d6-00e04c05559b'">
+
+          <span *ngFor="let DropDownLists of DropDownList;">
+        <a class="dropdown-item"
+           (click)="SubmitAR(DropDownLists.task_rules_code)">{{DropDownLists.decision_rule_en}}</a>
+        <li class="divider dropdown-divider"></li>
+          </span>
+        </span>
+      </span>
+  </span> -->
+<div ngbDropdown class="d-inline-block">
+  <button   [disabled]="serviceService.disablefins"  ngbDropdownToggle type="button"   class="btn btn-primary mr-2" translate>
+    Required Action
+  </button>
+
+  <div ngbDropdownMenu>
+    <!-- Show single Submit option if tskTyp is not the special code -->
+    <button  type="button"  ngbDropdownItem 
+            *ngIf="tskTyp!='c800fb16-f961-e111-95d6-00e04c05559b'"
+            (click)="Submit('00000000-0000-0000-0000-000000000000')">
+      Submit/ላከው
+    </button>
+
+    <!-- Show dynamic list if tskTyp is the special code -->
+    <ng-container *ngIf="tskTyp=='c800fb16-f961-e111-95d6-00e04c05559b'">
+      <button ngbDropdownItem 
+              *ngFor="let DropDownLists of DropDownList"
+              (click)="SubmitAR(DropDownLists.task_rules_code)">
+        {{DropDownLists.decision_rule_en}}
+      </button>
+      <div class="dropdown-divider"></div>
+    </ng-container>
+  </div>
+</div>
+    <button type="button" class="btn btn-primary mr-2" (click)="Close()" translate>Pend & close</button>
+  </div>
+
+</div>
+
+
+
+
+
+
+<div *ngIf="loading">
+  <app-loading></app-loading>
+</div>
+
+  <div *ngIf="showOverlay" class="cover-overlay">
+    <span class="cover-overlay-message">
+      <span class="cover-overay-warn">{{ warnMessage }}</span>
+      <span *ngIf="countDownString != ''" class="cover-overay-count">{{ countDownString }}</span>
+    </span>
+  </div>
+
+  <simple-notifications></simple-notifications>
+
+       
+          <p-dialog [(visible)]="displayRivew" [modal]="true" [responsive]="true" [style]="{'minHeight':'10%','height':'800px','minWidth':'10%','width':'80%','overflow-y': 'auto' }"  [maximizable]="true" [baseZIndex]="10000">
+            <p-header translate>
+              Review
+            </p-header>
+          
+            <div class="modal-body">
+              <div>
+                <div class="col-sm-12">
+                  <div *ngIf="ifAppNo" class="col-sm-12 row mb-3">
+                    <div class="col-sm-2" translate>Application No</div>
+                    <div class="col-sm-10"><select class="form-control" [(ngModel)]="AppN" (change)="getAppData(AppN)" name="CustomerType"
+                        id="ApplicationLIst">
+                        <option disabled translate>select</option>
+                        <option *ngFor="let AppNo of AppNoList" [value]="AppNo.Application_No">{{AppNo.Application_No}}</option>
+                      </select></div>
+          
+                  </div>
+                  <div *ngIf="ifTask" class="col-sm-12 row  mb-3">
+                    <div class="col-sm-2" translate>Task Name</div>
+                    <div class="col-sm-10">
+                      <select class="form-control" [(ngModel)]="TaskN" (change)="getTaskData(TaskN)" name="CustomerType" id="TaskList">
+                        <option disabled translate>select</option>
+                        <option *ngFor="let Task of PreAppData" [value]="Task.tasks_task_code">{{Task.description_en}}</option>
+                      </select>
+                    </div>
+          
+                  </div>
+          
+          
+                  <p-table *ngIf="TaskN" [value]="PreTaskData" [paginator]="true" [rows]="5">
+                    <ng-template pTemplate="header">
+                      <tr>
+                        <th scope="col" translate>Status</th>
+                        <th scope="col" translate>Start Date</th>
+                        <th scope="col" translate>End Date</th>
+                        <th scope="col" translate>Level</th>
+                        <th scope="col" translate></th>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-task>
+                      <tr [class.active]="task.selected">
+                        <td>{{task.status}}</td>
+                        <td>{{task.start_date}}</td>
+                        <td>{{task.end_date}}</td>
+                        <td>{{task.level}}</td>
+                        <td>
+                          <button type="button" class="btn btn-primary" (click)="SelectTask(task)" translate>Select</button>
+                        </td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+          
+                  <div *ngIf="ifTaskDetail" class=" mt-3">
+          
+                    <tabset #staticTabs>
+                      <tab heading="Form">
+                        <div class="mt-3">
+          
+                          <div *ngIf="preAppID==1">
+                            <app-form-display [formcode]="selectedTask.form_code" [formData]="selectedTask.JsonData" [Mode]="'display'"></app-form-display>
+                          </div>
+                          <div *ngIf="preAppID==2">
+                            <!--<app-plot [Parcel_ID]="selectedpreTask.Parcel_ID" [disable]="true"></app-plot>-->
+                          </div>
+                          <div *ngIf="preAppID==3">
+                         <!--   <app-property [LicenceData]="selectedpreTask" [disable]="true"></app-property>-->
+                          </div>
+                          <div *ngIf="preAppID==4">
+                           <!-- <app-cert [disable]="true" [licenceData]="SelectedpreApp"></app-cert>-->
+                          </div>
+                           
+                          <div *ngIf="preAppID==5">
+                        <app-training-application></app-training-application>
+                             </div>  
+
+                            
+                            <div *ngIf="preAppID==6;">
+                              <app-planned-training></app-planned-training>
+                            </div>
+                            <div *ngIf="preAppID==7;">
+                              <app-training></app-training>
+                            </div>
+                          
+                        
+                        </div>
+                      </tab>
+                      <tab [heading]="'Document'|translate">
+                       
+              <div class="mt-3">
+                <div *ngIf="RequerdDocspre">
+                  <div class="form-group row col-sm-12 m-0" *ngFor="
+                      let RequerdDocpre of RequerdDocspre;
+                      let i = index
+                    ">
+                    <label class="col-sm-12 col-form-label m-0">{{
+                      RequerdDocpre.description_en
+                      }}</label>
+                    <div class="col-sm-12 m-0 text-center">
+                      <div *ngIf="!RequerdDocpre.File">
+                        <!--<p-fileUpload customUpload="true"
+                                (Handler)="upload($event,RequiredDoc)"
+                                accept="application/pdf,image/*">
+                  </p-fileUpload>-->
+                      </div>
+                      
+                      <div *ngIf="RequerdDocpre.File">
+                        <!--<button type="button" class="btn btn-primary" (click)="removeUpload(RequiredDoc)">
+                    remove
+                  </button>-->
+
+
+                        <!-- <img
+                          width="100%"
+                          [src]="RequerdDocpre.File"
+                          alt="FileUPloaded"
+                        /> -->
+                        <div *ngIf="RequerdDocpre.mimeType == 'application/pdf'; else image">
+                          <iframe width="100%" [src]="RequerdDocpre.File" alt="FileUPloaded"
+                            class="pdf-ifram"></iframe>
+
+                        </div>
+                        <ng-template #image>
+                          <img width="100%" [src]="RequerdDocpre.File" alt="FileUPloaded" />
+                        </ng-template>
+
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </tab>
+            <tab heading="Note">
+              <div class="mt-3">
+
+                <p-table [value]="notes">
+            
+                  <ng-template pTemplate="header">
+                    <tr>
+                       <th>#</th>
+                       <th scope="col">userid</th>
+                      <th scope="col"translate>note</th>
+                      
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="body" let-note>
+            
+                    <tr >
+                      <td>{{note.number}}</td>
+                      <td>{{ note.UserId}}</td>
+                      <td style=" white-space: nowrap; 
+                      width: 100px; 
+                      overflow: hidden;
+                      text-overflow: ellipsis;
+                     "(click)=" preNoteObj.remarks = note.remarks" >{{ note.remarks }}</td>
+                      
+                      </tr>
+                    </ng-template></p-table>
+              </div>
+            </tab>
+                    </tabset>
+                  </div>
+                </div>
+              </div>
+            </div>
+          
+            <p-footer>
+              <button type="button" class="btn btn-primary" (click)="displayRivew=false" translate>Done
+                
+              </button>
+              <!--
+                <button (click)="openPoopup('note_popup')" class="btn btn-danger">Post</button>
+              <ngx-smart-modal #note_popup identifier="note_popup" class="dd" []>
+                <div class="modal-header">
+                  <h4 class="modal-title pull-left" style="padding-left: 30%;" >Post It Note</h4>
+                </div>
+                <div class="modal-body">
+                  <textarea class="form-control" style="height: 20vh; background-color: rgb(208, 225, 245) ; width: 100%;" disabled
+                                [(ngModel)]="preNoteObj.remarks"></textarea>
+                 </div>
+                 <button class="btn btn-primary mr-2" (click)="note_popup.close()">Close</button>
+              </ngx-smart-modal>
+              -->
+            </p-footer>
+          </p-dialog>
+          

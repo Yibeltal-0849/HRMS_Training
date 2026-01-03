@@ -1,0 +1,75 @@
+{
+    "pages": [
+     {
+      "name": "page1",
+      "elements": [
+       {
+        "type": "radiogroup",
+        "name": "የተጠየቀበት ቁጥር ተገልጿል?/ Is Request number given?",
+        "choices": [
+         "ተገልጿል/Given",
+         "አልተገለጸም/Not given"
+        ]
+       },
+       {
+        "type": "radiogroup",
+        "name": "ግዚ የተጠየቀበት ቁጥር ተገልጿል? /Is Purchase Order number given?",
+        "choices": [
+         "ተገልጿል/Given",
+         "አልተገለጸም/Not Given"
+        ]
+       },
+       {
+        "type": "radiogroup",
+        "name": "ግዚው የሚያስፈልግበት ቀን ተገልጿል?/Date of wanted is given?",
+        "choices": [
+         "ተገልጿል/Given",
+         "አልተገለጸም/Not given"
+        ]
+       },
+       {
+        "type": "radiogroup",
+        "name": "ግዚውን የጠየቀው ሰው ስም ተገልጿል?/the person(Employee) that requested is given?",
+        "isRequired": true,
+        "choices": [
+         "ተገልጿል/Given",
+         "አልተገለጸም/Not Given"
+        ]
+       },
+       {
+        "type": "radiogroup",
+        "name": "ግዚው ሚያስፈልግበት ምክንያት ተገልጿል?/ is the purpose of purchase given? ",
+        "title": "ግዚው ሚያስፈልግበት ምክንያት ተገልጿል?/ is the purpose of purchase given?",
+        "choices": [
+         "ተገልጿል/Given",
+         "አልተገለጸም/Not given"
+        ]
+       },
+       {
+        "type": "radiogroup",
+        "name": "የሚያስፈልጉት የእቃ አይነቶች ብዛት ተግልጿል?/ is the Quantity given?",
+        "choices": [
+         "ተገልጿል/Given",
+         "አልተገለጸም/Not Given"
+        ]
+       },
+       {
+        "type": "radiogroup",
+        "name": "የእያንዳንዱ ዋጋ ተገልጿል?/is the unit price given?",
+        "choices": [
+         "ተገልጿል/Given",
+         "አልተገለጸም/Not Given"
+        ]
+       },
+       {
+        "type": "checkbox",
+        "name": "አጠቃላይ ወጪ ተገልጿል?/ is total price Given?",
+        "choices": [
+         "ተገልጿል/Given",
+         "አልተገለጸም/Not Given"
+        ]
+       }
+      ]
+     }
+    ]
+   }

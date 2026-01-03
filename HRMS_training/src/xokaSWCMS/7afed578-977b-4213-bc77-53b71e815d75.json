@@ -1,0 +1,160 @@
+{
+    "pages": [
+     {
+      "name": "page1",
+      "elements": [
+       {
+        "type": "text",
+        "name": "ቀን/Date",
+        "inputType": "date"
+       },
+       {
+        "type": "text",
+        "name": "ለግዚ አቅራቢ/Vendor",
+        "isRequired": true
+       },
+       {
+        "type": "text",
+        "name": "ግዚውን የጠየቀው/Requested by",
+        "isRequired": true
+       },
+       {
+        "type": "multipletext",
+        "name": "አድራሻ/Address ",
+        "title": "አድራሻ/Address",
+        "isRequired": true,
+        "items": [
+         {
+          "name": "ከተማ/city",
+          "title": "ከተማ/city"
+         },
+         {
+          "name": "ክ/ከተማ/sub sity",
+          "title": "ክ/ከተማ/sub city"
+         },
+         {
+          "name": "ቀበሌ/kebele",
+          "inputType": "number",
+          "title": "ቀበሌ/kebele"
+         },
+         {
+          "name": "ወረዳ/woreda",
+          "inputType": "number",
+          "title": "ወረዳ/woreda"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "name": "ስልክ ቁጥር/Phone number",
+        "isRequired": true,
+        "inputType": "tel"
+       },
+       {
+        "type": "text",
+        "name": "የግዚ ብዛት/Quantity",
+        "isRequired": true,
+        "inputType": "number"
+       },
+       {
+        "type": "multipletext",
+        "name": "የክምችት ብዛት/ stock number",
+        "isRequired": true,
+        "items": [
+         {
+          "name": "item 1",
+          "inputType": "number",
+          "title": "item 1"
+         },
+         {
+          "name": "item 2",
+          "inputType": "number",
+          "title": "item 2"
+         },
+         {
+          "name": "item 3",
+          "inputType": "number",
+          "title": "item 3"
+         },
+         {
+          "name": "item 4",
+          "inputType": "number",
+          "title": "item 4"
+         },
+         {
+          "name": "item 5",
+          "inputType": "number",
+          "title": "item 5"
+         }
+        ]
+       },
+       {
+        "type": "multipletext",
+        "name": "ስለ እያንዳንዱ ግዚ ማብራርያ/Description",
+        "isRequired": true,
+        "items": [
+         {
+          "name": "item 1",
+          "title": "item 1"
+         },
+         {
+          "name": "item 2",
+          "title": "item 2"
+         },
+         {
+          "name": "item 3",
+          "title": "item 3"
+         },
+         {
+          "name": "item 4",
+          "title": "item 4"
+         },
+         {
+          "name": "item 5",
+          "title": "item 5"
+         }
+        ]
+       },
+       {
+        "type": "multipletext",
+        "name": "የእያንዳንዱ ዋጋ/unit price ",
+        "title": "የእያንዳንዱ ዋጋ /unit price ",
+        "isRequired": true,
+        "items": [
+         {
+          "name": "item 1",
+          "inputType": "number",
+          "title": "item 1"
+         },
+         {
+          "name": "item 2",
+          "inputType": "number",
+          "title": "item 2"
+         },
+         {
+          "name": "item 3",
+          "inputType": "number",
+          "title": "item 3"
+         },
+         {
+          "name": "item 4",
+          "inputType": "number",
+          "title": "item 4"
+         },
+         {
+          "name": "item 5",
+          "inputType": "number",
+          "title": "item 5"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "name": "ጠቅላላ ዋጋ/total price",
+        "isRequired": true,
+        "inputType": "number"
+       }
+      ]
+     }
+    ]
+   }

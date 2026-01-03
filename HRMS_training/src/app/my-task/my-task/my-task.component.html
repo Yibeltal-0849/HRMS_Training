@@ -1,0 +1,48 @@
+<div *ngIf="taskList">
+  <div class="m-10" *ngIf="taskList.length > 0">
+    <span translate>You have</span> {{ taskList.length }} <span translate>number of active tasks waiting</span>
+  </div>
+
+  <div class="mb-3">
+    <input type="text"
+           class="form-control"
+           placeholder="Search tasks..."
+           [(ngModel)]="taskSearch"
+           (ngModelChange)="filterTasks()">
+  </div>
+  <div>
+    <p-table class="mr-2 ml-2" #myTaskTable [value]="filteredTaskList" [paginator]="true" [rows]="10" [resizableColumns]="true"
+      [tableStyle]="{'table-layout':'auto'}">
+      <ng-template pTemplate="header">
+        <tr>
+          <th width="15%" translate>Application</th>
+          <th translate>Date</th>
+          <th translate>Description</th>
+          <th translate>Status</th>
+          <th translate>Minutes late</th>
+          <th translate>Type</th>
+          <th translate>Estimated minute To Finish This Tasks</th>
+          <th></th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-task>
+        <tr
+          [ngStyle]="{'background-color': (task.status=='O' || task.status=='A  ' || task.status=='R ') ? 'green' : 'yellow'}"
+          style="color: black;">
+          <td *ngIf="task.status=='O' || task.status=='A  ' ">**********</td>
+          <td *ngIf="task.status!=='O' && task.status!=='A  ' ">{{task.todo_comment}}</td>
+          <td>{{task.start_date}}</td>
+          <td>{{task.description}}</td>
+          <td>{{task.status}}</td>
+          <td>{{task.Minutes_late}}</td>
+          <td>{{task.TaskType}}</td>
+          <td>{{task.Estimated_minute_To_Finsh_This_Tasks}}</td>
+          <td>
+            <button class="btn btn-primary" type="button" (click)="IsLockedBy_OtherUser(task)" translate>Pick</button>
+
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>

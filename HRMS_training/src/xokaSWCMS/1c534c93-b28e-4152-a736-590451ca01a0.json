@@ -1,0 +1,72 @@
+{ "title": "የግዥ ጥያቄ",
+    "pages": [
+     {
+      "name": "page1",
+      "elements": [
+       {
+        "type": "text",
+        "name": "የፕሮጀክቱ አካሀድ/ Project progress",
+        "title": "የፕሮጀክቱ አካሀድ/ Project progress\n",
+        "isRequired": true
+       },
+       {
+        "type": "comment",
+        "name": "አድራሽ እና አስረካቢ/Deliverable Submitted",
+        "title": "አድራሽ እና አስረካቢ/Deliverable Submitted",
+        "isRequired": true,
+        "readOnly": true
+       },
+       {
+        "type": "text",
+        "name": " የሚረከበበት ቀን/Date of submission",
+        "title": " የሚረከበበት ቀን/Date of submission",
+        "isRequired": true,
+        "inputType": "date"
+       },
+       {
+        "type": "radiogroup",
+        "name": "የኮንትራቱ ሁኔታ/ Status of the contract",
+        "title": "የኮንትራቱ ሁኔታ/ Status of the contract",
+        "isRequired": true,
+        "choices": [
+         {
+          "value": "በስምምነት ላይ ያለ/Signed",
+          "text": "በስምምነት ላይ ያለ/Signed"
+         },
+         {
+          "value": "በጅማሬ ላይ ያለ/Starting",
+          "text": "በጅማሬ ላይ ያለ/Starting"
+         },
+         {
+          "value": "በመሰራት ላይ ያለ/Ongoing",
+          "text": "በመሰራት ላይ ያለ/Ongoing"
+         },
+         {
+          "value": "የተራዘመ/Delayed",
+          "text": "የተራዘመ/Delayed"
+         },
+         {
+          "value": "ያለቀ/Completed",
+          "text": "ያለቀ/Completed"
+         },
+         {
+          "value": "የተሰረዘ/Cancelled",
+          "text": "የተሰረዘ/Cancelled"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "name": "ፕሮጀክቱ ያለበት ሁነታ የተሻሻለበት ቀን/Status Update Date",
+        "title": "ፕሮጀክቱ ያለበት ሁነታ የተሻሻለበት ቀን/Status Update Date",
+        "inputType": "date"
+       },
+       {
+        "type": "comment",
+        "name": "አስተያየት/Remark",
+        "title": "አስተያየት/Remark"
+       }
+      ]
+     }
+    ]
+   }

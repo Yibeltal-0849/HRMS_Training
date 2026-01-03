@@ -1,0 +1,210 @@
+<form *ngIf="deedform" #f="ngForm" novalidate name="titledeedForm">
+  <div class="form-row">
+
+    <div class="form-group row col-md-7">
+      <label for="Ownership_ID" class="col-sm-3 col-form-label" translate>Transfer ID</label>
+      <div class="col-sm-9">
+
+        <input type="text" class="form-control" [(ngModel)]="titleDeedRegistration.Ownership_ID" name="Ownership_ID" id="Ownership_ID"
+          placeholder="'Transfer ID'|translate" #Ownership_ID="ngModel" [ngClass]="{ 'is-invalid': Ownership_ID.invalid }" required>
+      </div>
+    </div>
+
+    <div class="form-group row col-md-7">
+      <label for="PropertyID" class="col-sm-3 col-form-label" translate>Property ID</label>
+      <div class="col-sm-9">
+        <input type="text" disabled class="form-control" [disabled]="disable" [(ngModel)]="titleDeedRegistration.Property_ID"
+          name="PropertyID" id="PropertyID" placeholder="'Property ID'|translate">
+      </div>
+    </div>
+    <div class="form-group row col-md-7">
+      <label for="RegistrationDate" class="col-sm-3 col-form-label" translate>Registration Date</label>
+      <div class="col-sm-9">
+        <input type="Date" class="form-control" [disabled]="disable" [(ngModel)]="titleDeedRegistration.Date" name="RegistrationDate"
+          id="RegistrationDate" placeholder="'Registration Date'|translate" #RegistrationDate="ngModel" [ngClass]="{ 'is-invalid': RegistrationDate.invalid }"
+          required>
+      </div>
+    </div>
+
+    <div class="form-group row col-md-7" *ngIf="titleDeedRegistrationList.length==0  || (!titleDeedRegistration.Parent_Deed_ID && !isnew)">
+      <label for="TransferredFrom" class="col-sm-3 col-form-label" translate>Transferred From</label>
+      <div class="col-sm-9">
+        <select disabled class="form-control" [(ngModel)]="titleDeedRegistration.Transfer_From_Customer" name="TransferredFrom"
+          id="TransferredFrom" #TransferredFrom="ngModel" [ngClass]="{ 'is-invalid': TransferredFrom.invalid }"
+          required>
+          <option disabled translate>select</option>
+          <option *ngFor="let customer of serviceComponent.CustomerLookUP;" [value]="customer.Customer_ID">{{customer.FullName_EN}}</option>
+        </select>
+      </div>
+
+      <div class="col-sm-2">
+        <button type="button" *ngIf="!disable" class="btn btn-secondary" (click)="openModal('titleDeedCustomer')" translate>Select
+          Customer</button>
+      </div>
+    </div>
+    <div class="form-group row col-md-7" *ngIf="titleDeedRegistrationList.length>0 && ((!titleDeedRegistration.Parent_Deed_ID && isnew)|| (titleDeedRegistration.Parent_Deed_ID && !isnew)) ">
+      <label for="ParentDeedID" class="col-sm-3 col-form-label" translate>Parent Deed ID</label>
+      <div class="col-sm-9">
+        <select class="form-control" [disabled]="disable" [(ngModel)]="titleDeedRegistration.Parent_Deed_ID" name="ParentDeedID"
+          id="ParentDeedID" #ParentDeedID="ngModel" [ngClass]="{ 'is-invalid': ParentDeedID.invalid }" required>
+          <option disabled translate>select</option>
+          <option *ngFor="let deed of titleDeedRegistrationList;" [value]="deed.Ownership_ID">{{deed.Ownership_ID}}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group row col-md-7">
+      <label for="ParentDeedID" class="col-sm-3 col-form-label" translate>Transferred To</label>
+      <div class="col-sm-9">
+
+        <select disabled class="form-control" [(ngModel)]="titleDeedRegistration.Transfer_To_Customer" name="TransferredTo"
+          id="TransferredTo" #TransferredTo="ngModel" [ngClass]="{ 'is-invalid': TransferredTo.invalid }" required>
+          <option disabled translate>select</option>
+          <option *ngFor="let customer of serviceComponent.CustomerLookUP;" [value]="customer.Customer_ID">{{customer.FullName_EN}}</option>
+        </select>
+      </div>
+
+      <div class="col-sm-2">
+        <button type="button" *ngIf="!disable" class="btn btn-secondary" (click)="openModal('titleDeedCustomerTo')">Select
+          Customer</button>
+      </div>
+    </div>
+    <div class="form-group row col-md-7">
+      <label for="TransferType" class="col-sm-3 col-form-label" translate>Transfer Type</label>
+      <div class="col-sm-9">
+        <select class="form-control" [disabled]="disable" [(ngModel)]="titleDeedRegistration.Transfer_Type" name="TransferType"
+          id="TransferType" #TransferType="ngModel" [ngClass]="{ 'is-invalid': TransferType.invalid }" required>
+          <option disabled translate>select</option>
+          <option *ngFor="let TransferType of serviceComponent.TransferTypeLookUP;" [value]="TransferType.Transfer_ID">{{TransferType.Type}}</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group row col-md-7">
+      <label for="IsActive" class="col-sm-3 col-form-label" translate>Is Active</label>
+      <div class="col-sm-8">
+        <p-checkbox [disabled]="disable" [(ngModel)]="titleDeedRegistration.Is_Active" name="IsActive" id="IsActive"
+          [binary]="true"></p-checkbox>
+      </div>
+    </div>
+  </div>
+  <button type="button" class="btn btn-primary" *ngIf="!isnew && !disable" (click)="save()" [disabled]="!f.valid"
+    translate>Save</button>
+  <button type="button" class="btn btn-primary" *ngIf="isnew && !disable" (click)="add()" [disabled]="!f.valid"
+    translate>Save</button>
+  <button type="button" class="btn btn-danger ml-3" (click)="Delete()" [disabled]="!f.valid" *ngIf="!isnew && !disable"
+    translate>Delete</button>
+</form>
+
+
+<p-table [value]="titleDeedRegistrationList" [paginator]="true" [rows]="5">
+  <ng-template pTemplate="header">
+    <tr>
+      <th scope="col" translate>Ownership Id</th>
+      <th scope="col" translate>Date</th>
+      <th scope="col" translate>isAcrive</th>
+      <th scope="col">
+        <button type="button" class="btn btn-primary" (click)=" adddeed()" *ngIf="!disable" translate>Add New</button>
+      </th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-deed>
+    <tr [class.active]="deed.selected">
+      <td>{{deed.Ownership_ID}}</td>
+      <td>{{deed.Date}}</td>
+      <td>
+        <p-checkbox [(ngModel)]="deed.Is_Active" [disabled]="true" name="Is_Paid" id="Is_Paid" [binary]="true"></p-checkbox>
+      </td>
+      <td>
+        <button type="button" class="btn btn-primary" (click)="selectdeed(deed)" *ngIf="!disable" translate>Edit</button>
+        <button type="button" class="btn btn-primary" (click)="selectdeed(deed)" *ngIf="disable" translate>Select</button>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
+
+
+
+
+<ngx-smart-modal #titleDeedCustomer identifier="titleDeedCustomer">
+  <div class="modal-header">
+    <h4 class="modal-title pull-left" translate>Transferred From</h4>
+  </div>
+  <div class="modal-body">
+
+
+    <p-table #dt [value]="serviceComponent.CustomerLookUP" [paginator]="true" [rows]="5" [globalFilterFields]="['TIN','FullName_AM','FullName_EN','Applicant_Mother_Name_AM','Applicant_Mother_Name_EN','Mobile_No']">
+      <ng-template pTemplate="caption">
+        <div style="text-align: right">
+          <i class="fa fa-search" style="margin:4px 4px 0 0"></i>
+          <input type="text" pInputText size="50" placeholder="'Global Filter'|translate" #eventtarget (input)="dt.filterGlobal(eventtarget.value, 'contains')"
+            style="width:auto">
+        </div>
+      </ng-template>
+      <ng-template pTemplate="header">
+        <tr>
+          <th translate>TIN</th>
+          <th translate>Full Name AM</th>
+          <th translate>Full Name EN</th>
+          <th translate>Mother Name AM</th>
+          <th translate>Mother Name EN</th>
+          <th translate>mobile Number</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-Customer>
+        <tr (click)="closeModal(Customer,'titleDeedCustomer')">
+          <td>{{Customer.TIN}}</td>
+          <td>{{Customer.FullName_AM}}</td>
+          <td>{{Customer.FullName_EN}}</td>
+          <td>{{Customer.Applicant_Mother_Name_AM}}</td>
+          <td>{{Customer.Applicant_Mother_Name_EN}}</td>
+          <td>{{Customer.Mobile_No}}</td>
+        </tr>
+      </ng-template>
+    </p-table>
+
+
+  </div>
+</ngx-smart-modal>
+
+
+
+<ngx-smart-modal #titleDeedCustomerTo identifier="titleDeedCustomerTo">
+  <div class="modal-header">
+    <h4 class="modal-title pull-left" translate>Transferred From</h4>
+  </div>
+  <div class="modal-body">
+
+
+    <p-table #dt [value]="serviceComponent.CustomerLookUP" [paginator]="true" [rows]="5" [globalFilterFields]="['TIN','FullName_AM','FullName_EN','Applicant_Mother_Name_AM','Applicant_Mother_Name_EN','Mobile_No']">
+      <ng-template pTemplate="caption">
+        <div style="text-align: right">
+          <i class="fa fa-search" style="margin:4px 4px 0 0"></i>
+          <input type="text" pInputText size="50" placeholder="'Global Filter'|translate" #eventtarget (input)="dt.filterGlobal(eventtarget.value, 'contains')"
+            style="width:auto">
+        </div>
+      </ng-template>
+      <ng-template pTemplate="header">
+        <tr>
+          <th translate>TIN</th>
+          <th translate>Full Name AM</th>
+          <th translate>Full Name EN</th>
+          <th translate>Mother Name AM</th>
+          <th translate>Mother Name EN</th>
+          <th translate>mobile Number</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-Customer>
+        <tr (click)="closeModalTo(Customer,'titleDeedCustomerTo')">
+          <td>{{Customer.TIN}}</td>
+          <td>{{Customer.FullName_AM}}</td>
+          <td>{{Customer.FullName_EN}}</td>
+          <td>{{Customer.Applicant_Mother_Name_AM}}</td>
+          <td>{{Customer.Applicant_Mother_Name_EN}}</td>
+          <td>{{Customer.Mobile_No}}</td>
+        </tr>
+      </ng-template>
+    </p-table>
+
+
+  </div>
+</ngx-smart-modal>

@@ -1,0 +1,145 @@
+{
+    "pages": [
+     {
+      "name": "page1",
+      "elements": [
+       {
+        "type": "multipletext",
+        "name": "የምርቱ ዋጋ እና አገልገሎት/Price of the eligible products and services",
+        "title": "የምርቱ ዋጋ እና አገልግሎት(ከ 1 እስከ 30 በቁጥር ያስቀምጡ)/Price of the eligible products and services(put it in a scale from 1 to30)",
+        "isRequired": true,
+        "items": [
+         {
+          "name": "የመጀመሪያ ሻጭ/ vendor 1",
+          "inputType": "number",
+          "title": "የመጀመረያ ሻጭ/ vendor 1"
+         },
+         {
+          "name": "ሁለተኛ ሻጭ/ vendor 2",
+          "inputType": "number",
+          "title": "ሁለተኛ ሻጭ/vendor 2"
+         },
+         {
+          "name": "ሶስተኛ ሻጭ/ vendor 3",
+          "inputType": "number",
+          "title": "ሶስተኛ ሻጭ/ vendor 3"
+         }
+        ]
+       },
+       {
+        "type": "multipletext",
+        "name": "ከሻጩ ጋር የነበረ ልምድ (ከ 1 እስከ 20 በቁጥር ያስቀምጡ)/prior experience with the vendor(Put it in scale from 1 to 20)",
+        "title": "ከሻጩ ጋር የነበረ ልምድ(ከ 1 እስከ 20 በቁጥር ያስቀምጡ)/prior experience with the vendor(Put it in scale from 1 to 20)",
+        "isRequired": true,
+        "items": [
+         {
+          "name": "የመጀመሪያ ሻጭ/",
+          "inputType": "number",
+          "title": "የመጀመሪያ ሻጭ/ vendor 1"
+         },
+         {
+          "name": "ሁለተኛ ሻጭ/",
+          "inputType": "number",
+          "title": "ሁለተኛ ሻጭ/ vendor 2"
+         },
+         {
+          "name": "ሶስተኛ ሻጭ/",
+          "inputType": "number",
+          "title": "ሶስተኛ ሻጭ/ vendor 3"
+         }
+        ]
+       },
+       {
+        "type": "multipletext",
+        "name": "ለማንፈልጋቸው ምርቶች  እና አገልግሎት ዋጋ(ከ 1 እስከ 25 በ ቁጥር ያስቀምጡ)/prices for ineligible product and services  (put it in scale from 1 to 25)",
+        "title": "ለማንፈልጋቸው ምርቶች  እና አገልግሎት ዋጋ(ከ 1 እስከ 25 በ ቁጥር ያስቀምጡ)/ prices for ineligible product and services (put it in scale from 1 to 25) ",
+        "isRequired": true,
+        "items": [
+         {
+          "name": "የመጀመሪያ ሻጭ/ vendor 1",
+          "inputType": "number",
+          "title": "የመጀመሪያ ሻጭ/ vendor 1"
+         },
+         {
+          "name": "ሁለተኛ ሻጭ/ vendor 2",
+          "inputType": "number",
+          "title": "ሁለተኛ ሻጭ/ vendor 2"
+         },
+         {
+          "name": "ሶስተኛ ሻጭ/ vendor 3",
+          "inputType": "number",
+          "title": "ሶስተኛ ሻጭ/ vendor 3"
+         }
+        ]
+       },
+       {
+        "type": "multipletext",
+        "name": "ባለንበት ከተማ ወይስ ከከተማው ራቅ ይላል(ከ 1 እስከ 10 ርቀቱን ያስቀምጡ)/local or in፟፟፟state vendor (put the distance scale from 1 to 10)",
+        "title": "ባለንበት ክውተማ ወይስ ከከተማው ራቅ ይላል(ከ 1 እስከ 10 ርቀቱን ያስቀምጡ)/local or in state vendor (put the distance scale from 1 to 10)",
+        "isRequired": true,
+        "items": [
+         {
+          "name": "vendor 1/የመጀመሪያ ሻጭ",
+          "inputType": "number",
+          "title": "የመጀመሪያ ሻጭ/vendor 1"
+         },
+         {
+          "name": "ሁለተኛ ሻጭ/vendor 2",
+          "inputType": "number",
+          "title": "ሁለተኛ ሻጭ/vendor 2"
+         },
+         {
+          "name": "ሶስተኛ ሻጭ/vendor 3",
+          "inputType": "number",
+          "title": "ሶስተኛ ሻጭ/ vendor 3"
+         }
+        ]
+       },
+       {
+        "type": "multipletext",
+        "name": "የምርቶቹ እና አገልግሎቶቹ ጥራት(ከ 1 እስከ 15 በ ቁጥር ያስቀምጡ)/Quality of the products and service(put it in scale from 1 to 15)",
+        "isRequired": true,
+        "items": [
+         {
+          "name": "የመጀመሪያ ሻጭ/vendor 1",
+          "inputType": "number",
+          "title": "የመጀመሪያ ሻጭ/vendor 1"
+         },
+         {
+          "name": "ሁለተኛ ሻጭ/ vendor 2",
+          "inputType": "number",
+          "title": "ሁለተኛ ሻጭ/ vendor 2"
+         },
+         {
+          "name": "ሶስተኛ ሻጭ/ vendor 3",
+          "inputType": "number",
+          "title": "ሶስተኛ ሻጭ/ vendor 3"
+         }
+        ]
+       },
+       {
+        "type": "multipletext",
+        "name": "አጠቃላይ የነጥብ ድምር ከ 100/total scale from 100",
+        "isRequired": true,
+        "items": [
+         {
+          "name": "የመጀመሪያ ሻጭ/vendor 1",
+          "inputType": "number",
+          "title": "የመጀመሪያ ሻጭ/vendor 1"
+         },
+         {
+          "name": "ሁለተኛ ሻጭ/vendor 2",
+          "inputType": "number",
+          "title": "ሁለተኛ ሻጭ/vendor 2"
+         },
+         {
+          "name": "ሶስተኛ ሻጭ/vendor 3",
+          "inputType": "number",
+          "title": "ሶስተኛ ሻጭ/vendor 3"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }

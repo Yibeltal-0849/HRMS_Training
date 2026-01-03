@@ -1,0 +1,81 @@
+{
+    "pages": [
+     {
+      "name": "page1",
+      "elements": [
+       {
+        "type": "radiogroup",
+        "name": "የሚረከብበት ቀን ተገልጿል?/ Is Submission Date given?",
+        "isRequired": true,
+        "choices": [
+         "ተገልጿል/Given",
+         "አልተገለጸም/Not given"
+        ]
+       },
+       {
+        "type": "radiogroup",
+        "name": "የድርጅቱ ስም ተገልጿል? /Is the company name given?",
+        "isRequired": true,
+        "choices": [
+         "ተገልጿል/Given",
+         "አልተገለጸም/Not Given"
+        ]
+       },
+       {
+        "type": "radiogroup",
+        "name": "የሎት ቁጥሩ ተገልጿል?/is Lot number given?",
+        "isRequired": true,
+        "choices": [
+         "ተገልጿል/Given",
+         "አልተገለጸም/Not given"
+        ]
+       },
+       {
+        "type": "radiogroup",
+        "name": "የጨረታው ስም ተገልጿል?/is the bid Name given?",
+        "isRequired": true,
+        "choices": [
+         "ተገልጿል/Given",
+         "አልተገለጸም/Not Given"
+        ]
+       },
+       {
+        "type": "radiogroup",
+        "name": "የጨረታው ቁጥር ተገልጿል?/ is the Bid number given? ",
+        "title": "የጨረታው ቁጥር ተገልጿል?/ is the Bid number given? ",
+        "choices": [
+         "ተገልጿል/Given",
+         "አልተገለጸም/Not given"
+        ]
+       },
+       {
+        "type": "radiogroup",
+        "name": "ቴክኒካል ሰነድ ተያይዟል ?/ is technical Document attached?",
+        "isRequired": true,
+        "choices": [
+         "ተያይዟል/Attached",
+         "አልተያያዘም/Not Attached"
+        ]
+       },
+       {
+        "type": "radiogroup",
+        "name": "ፋይናንሻል ሰነድ ተያይዟል?/is financial Document Attached?",
+        "isRequired": true,
+        "choices": [
+         "ተያይዟል/Attached",
+         "አልተያያዘም/Not Attached"
+        ]
+       },
+       {
+        "type": "checkbox",
+        "name": "የተጠሪ ስም እና ስልክ ተያይዟል?/ is Reference contact attached?",
+        "isRequired": true,
+        "choices": [
+         "ተገልጿል/Given",
+         "አልተገለጸም/Not Given"
+        ]
+       }
+      ]
+     }
+    ]
+   }

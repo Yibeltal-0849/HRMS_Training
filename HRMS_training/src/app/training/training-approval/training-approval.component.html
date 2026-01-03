@@ -1,0 +1,184 @@
+<div class="card">
+    <div class="card-body table-responsive">
+        <table class="table table-bordered">
+            <thead class="thead-light">
+                <tr>
+                    <th scope="col" translate>employee ID</th>
+                    <th scope="col" translate>first Name</th>
+                    <th scope="col" translate>email</th>
+                    <th scope="col" translate>phone Number</th>
+                    <th scope="col" translate>iS_Submited</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let plan of trainPlan | paginate: {id:'p',itemsPerPage: 2,  
+                    currentPage: p}; let i=index" class="onhover" (click)="ClickedRow(i)"
+                    [class.active]="i == HighlightRow">
+                    <td (click)="setPlanId(plan.training_Planed_ID)">{{ plan.employee_ID }}</td>
+                    <td (click)="setPlanId(plan.training_Planed_ID)">{{ plan.first_Name }}</td>
+                    <td (click)="setPlanId(plan.training_Planed_ID)">{{ plan.email }}</td>
+                    <td (click)="setPlanId(plan.training_Planed_ID)">{{ plan.phone_Number }}
+                    </td>
+                    <td (click)="setPlanId(plan.training_Planed_ID)">{{ plan.iS_Submited }}
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div style="text-align: center"></div>
+        <div class="row">
+            <div class="col-md-6">
+                <pagination-controls (pageChange)="p=$event" id="p"></pagination-controls>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="card-body">
+    <!-- form -->
+    <div>
+        <h4 translate>Training Application Approval</h4>
+        <hr>
+        <form [formGroup]="AddTrainingApplicaton">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group row">
+                        <label for="training_Planed_ID" class="col-sm-4 col-form-label col-form-label-sm"
+                            translate>Training Planned ID</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control form-control-sm" id="training_Planed_ID"
+                                formControlName="training_Planed_ID" readonly>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <label for="employee_ID" class="col-sm-4 col-form-label col-form-label-sm" translate>Employee
+                            ID</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control form-control-sm" id="employee_ID"
+                                formControlName="employee_ID" readonly>
+                        </div>
+                    </div>
+                    <!-- First Name -->
+
+                    <div class="form-group row">
+                        <label for="first_Name" class="col-sm-4 col-form-label col-form-label-sm" translate>First
+                            Name</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control form-control-sm" id="first_Name"
+                                formControlName="first_Name" readonly>
+                        </div>
+                    </div>
+                    <!-- Last Name -->
+
+                    <div class="form-group row">
+                        <label for="last_Name" class="col-sm-4 col-form-label col-form-label-sm" translate>Last
+                            Name</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control form-control-sm" id="last_Name"
+                                formControlName="last_Name" readonly>
+                        </div>
+                    </div>
+                    <!-- Your Application -->
+                    <div class="form-group row">
+                        <label for="application_Evaluation_result" class="col-sm-4 col-form-label col-form-label-sm"
+                            translate>Application Evaluation result</label>
+                        <div class="col-sm-8">
+                            <textarea class="form-control" id="application_Evaluation_result" rows="3"
+                                formControlName="application_Evaluation_result"></textarea>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="form-group row">
+                        <label for="your_Application" class="col-sm-4 col-form-label col-form-label-sm" translate>Your
+                            Application</label>
+                        <div class="col-sm-8">
+                            <textarea class="form-control" id="your_Application" rows="3"
+                                formControlName="your_Application" readonly></textarea>
+
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label for="end_Date" class="col-sm-4 col-form-label col-form-label-sm" translate>
+                            Application Date</label>
+                        <div class="col-sm-8">
+                            <input type="date" class="form-control form-control-sm" id="end_Date"
+                                formControlName="end_Date" readonly>
+                        </div>
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div class="form-group row">
+                        <label for="phone_Number" class="col-sm-4 col-form-label col-form-label-sm" translate>Phone
+                            Number</label>
+                        <div class="col-sm-8">
+                            <input [class.is-invalid]="pnumber.invalid && pnumber.touched" type="text"
+                                placeholder="+251900000000" class="form-control form-control-sm" id="phone_Number"
+                                formControlName="phone_Number" readonly>
+                            <div *ngIf="(pnumber.invalid && pnumber.touched) || pnumber.dirty">
+                                <small *ngIf="pnumber.errors?.['required']" class="text-danger" translate>Phone number
+                                    is required</small>
+                                <!--question mark(?) is a safe navigation operator-->
+                                <small *ngIf="pnumber.errors?.['pattern']" class="text-danger" translate>Please provide
+                                    a valid phone number</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Application No -->
+
+                    <div class="form-group row">
+                        <label for="email" class="col-sm-4 col-form-label col-form-label-sm" translate>Email</label>
+                        <div class="col-sm-8">
+                            <input [class.is-invalid]="Email.invalid && Email.touched" type="email"
+                                class="form-control form-control-sm" id="email" formControlName="email" readonly>
+                            <div *ngIf="(Email.invalid && Email.touched) || Email.dirty">
+                                <small *ngIf="Email.errors?.['required']" class="text-danger" translate>email is
+                                    required</small>
+                                <!--question mark(?) is a safe navigation operator-->
+                                <small *ngIf="Email.errors?.['pattern']" class="text-danger" translate>Please provide a
+                                    valid email address</small>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label for="training_Application_Status" class="col-sm-4 col-form-label col-form-label-sm"
+                            translate>Training Application Status</label>
+                        <div class="col-sm-8">
+                            <select class="custom-select custom-select-sm" id="training_Application_Status"
+                                formControlName="training_Application_Status">
+                                <ng-container *ngFor="let otType of training_Status">
+                                    <option value="{{otType.lkdetail_code}}">{{otType.english_description}}</option>
+                                </ng-container>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label for="iS_Submited" class="col-sm-4 col-form-label col-form-label-sm" translate>IS Submited
+                            ?</label>
+                        <div class="col-sm-8">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="iS_Submited"
+                                    formControlName="iS_Submited">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="form-group row float-right">
+                <div class="col-md-12">
+                    <!-- <button class="btn btn-primary mr-2" (click)="clearForm()">New</button> -->
+                    <button type="button" class="btn btn-secondary mr-2" (click)="submitForm()"
+                        translate>Save/Update</button>
+                    <p-confirmDialog [style]="{width: '50vw'}"></p-confirmDialog>
+                    <button type="button" class="btn btn-danger" (click)="confirm()" translate>Delete</button>
+                </div>
+            </div>
+        </form>
+
+    </div>

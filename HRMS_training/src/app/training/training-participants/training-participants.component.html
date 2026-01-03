@@ -1,0 +1,149 @@
+<div class="table-responsive">
+    <table class="table table-bordered">
+        <thead class="thead-light">
+        <tr>
+            <th scope="col" translate>Employee ID</th>
+            <th scope="col" translate>First Name</th>
+            <th scope="col" translate>Last Name</th>
+            <th scope="col" translate>End Date</th>
+            <th scope="col" translate>Phone No.</th>
+            <th scope="col" translate>Email</th>
+            <th scope="col" translate>Is Submitted</th>
+            <th scope="col" translate>Status</th>
+            
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let TrainApp of trainApplist | paginate: {itemsPerPage: 2, 
+            currentPage: p, id: 'p'}; let i=index" class="onhover"
+           (click)="ClickedRow(i)" [class.active]="i == HighlightRow">
+            <td>{{ TrainApp.employee_ID }}</td>
+            <td>{{ TrainApp.first_Name }}</td>
+            <td>{{ TrainApp.last_Name  }}</td> 
+            <td>{{ TrainApp.end_Date  }}</td>
+            <td>{{ TrainApp.phone_Number }}</td>
+            <td>{{ TrainApp.email }}</td>
+            <td>{{ TrainApp.iS_Submited  }}</td> 
+            <td>{{ TrainApp.training_Application_Status}}</td>
+            
+        </tr>
+    </tbody>
+    </table>
+    <div class="row">
+        <div class="col-md-6">
+          <pagination-controls (pageChange)="p=$event" id="p"></pagination-controls>
+        </div>
+       
+      </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <!-- form -->
+        <div>
+            <h4 translate>Training Participant</h4>
+            <hr>
+            <div class="col-md-6 offset-md-3">
+            <form [formGroup]="AddParticipant">
+
+                <!-- Employee ID -->
+                <div class="form-group row">
+                    <label for="employee_ID" class="col-sm-4 col-form-label col-form-label-sm" translate>Employee ID</label>
+                    <div class="col-sm-8">
+                        <input type="text" class="form-control form-control-sm" id="employee_ID" formControlName="employee_ID">
+                    </div>
+                </div>
+
+                <!-- Training Planned ID -->
+                <div class="form-group row">
+                    <label for="training_Planed_ID" class="col-sm-4 col-form-label col-form-label-sm" translate>Training Planned ID</label>
+                    <div class="col-sm-8">
+                        <input type="text" class="form-control form-control-sm" id="training_Planed_ID" formControlName="training_Planed_ID">
+                    </div>
+                </div>
+                    
+                <!-- Full Name -->
+                <div class="form-group row">
+                    <label for="full_Name" class="col-sm-4 col-form-label col-form-label-sm" translate>Full Name</label>
+                    <div class="col-sm-8">
+                        <input type="text" class="form-control form-control-sm" id="full_Name" formControlName="full_Name"> 
+                    </div>
+                </div>
+
+                <!-- Approved -->
+                <div class="form-group row">
+                    <label for="iS_Approved" class="col-sm-4 col-form-label col-form-label-sm" translate>Is Approved ?</label>
+                    <div class="col-sm-8">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="iS_Approved" formControlName="iS_Approved">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Approved By -->
+                <div class="form-group row">
+                    <label for="approved_By" class="col-sm-4 col-form-label col-form-label-sm" translate>Approved By</label>
+                    <div class="col-sm-8">
+                        <input type="text" class="form-control form-control-sm" id="approved_By" formControlName="approved_By"> 
+                    </div>
+                </div>
+    
+                <!-- Remark-->
+                <div class="form-group row">
+                    <label for="remark" class="col-sm-4 col-form-label col-form-label-sm" translate>Remark</label>
+                    <div class="col-sm-8">
+                        <textarea class="form-control" id="remark" rows="3" id="remark" formControlName="remark"></textarea>
+                    </div>
+                </div>
+    
+                <!-- Result -->
+                <div class="form-group row">
+                    <label for="result" class="col-sm-4 col-form-label col-form-label-sm" translate>Result</label>
+                    <div class="col-sm-8">
+                        <input type="number" class="form-control form-control-sm" id="result" formControlName="result">
+                    </div>
+                </div>
+                <div class="form-group row float-right">
+                        <button type="button" class="btn btn-primary mr-2"  (click)="clearForm()" translate>New</button>
+                        <button type="button" class="btn btn-secondary mr-2"  (click)="submitForm()" translate>Save/Update</button>
+                        <p-confirmDialog [style]="{width: '50vw'}"></p-confirmDialog>
+                        <button type="button" class="btn btn-danger" (click)="confirm()" translate>Delete</button>
+                </div>
+            </form>
+            </div>
+        </div>
+    </div>
+        <!-- table -->
+        <div>
+            <table class="table table-bordered">
+                <thead class="thead-light">
+                    <tr>
+                        <th scope="col" translate>Employee ID</th>
+                        <th scope="col" translate>Training Planned ID</th>
+                        <th scope="col" translate>Full Name</th>
+                        <th scope="col" translate>Is Approved</th>
+                        <th scope="col" translate>Approved By</th>
+                        <th scope="col" translate>Remark</th>
+                        <th scope="col" translate>Result</th>
+                        <th>  
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>
+                            <button type="button" class="btn btn-primary mr-1" style="height: 26px; padding-top: 0px;" translate>Select</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    
+</div>

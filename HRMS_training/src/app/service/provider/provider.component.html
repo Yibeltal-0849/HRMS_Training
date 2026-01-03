@@ -1,0 +1,46 @@
+<div class="card-body table-responsive">
+   <button type="button" mat-button [mat-dialog-close] class="close-btn" aria-label="Close">
+            <span aria-hidden="true">&times;</span></button>
+    <h4 style="text-align: center;" translate>Vendor List</h4>
+    <table class="table table-bordered">
+        <thead class="thead-light">
+            <tr>
+              <th><span>Search</span> <input type="text" class="form-control form-control-sm" [placeholder]="'provider name'|translate"
+                  [(ngModel)]="searchhText" [ngModelOptions]="{standalone: true}" />
+              </th>
+            </tr>
+            <tr>
+                <th scope="col" translate>Vendor ID </th>
+                <th scope="col" translate>Provider name</th>
+                <th scope="col" translate>Telephone Office</th>
+                <th scope="col" translate>Address </th>
+                <th scope="col" translate>Website</th>
+            </tr>
+        </thead>
+        <tbody>
+          <tr>
+          
+           <tr *ngFor="let vendor of vendorList| filter:searchhText | paginate: {itemsPerPage: 4, 
+            currentPage: p, id:'p'}; let i=index" class="onhover" 
+          (click)="ClickedRow(i)" [class.active]="i == HighlightRow">
+               <td (click)="setInnID(vendor.vendor_ID)">{{vendor.vendor_ID }}</td>
+               <td (click)="setInnID(vendor.vendor_ID)">{{vendor.name }}</td>
+               <td (click)="setInnID(vendor.vendor_ID)">{{vendor.telephone_Office }}</td>
+               <td (click)="setInnID(vendor.vendor_ID)">{{vendor.address }}</td>
+               <td (click)="setInnID(vendor.vendor_ID)">{{vendor.website }}</td>
+           </tr>
+        </tbody>
+    </table>
+    <!-- <div class=" float-right">
+        <button type="button" mat-button [mat-dialog-close] class="close-btn" aria-label="Close">
+            <span aria-hidden="true">&times;</span></button>
+      
+      </div> -->
+      <div class="row">
+        <div class="col-md-8">
+          <pagination-controls (pageChange)="p=$event" id="p"></pagination-controls>
+        </div>
+       
+      </div> 
+    
+</div>

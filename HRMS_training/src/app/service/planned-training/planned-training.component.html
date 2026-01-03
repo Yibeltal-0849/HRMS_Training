@@ -1,0 +1,247 @@
+<div class="card">
+  <div class="card-body">
+    <table class="table table-bordered">
+      <thead class="thead-light">
+        <tr>
+          <th><span>Search</span> <input type="text" class="form-control form-control-sm"
+              [placeholder]="'pelase enter Training ID or Description '" [(ngModel)]="searchText"
+              [ngModelOptions]="{standalone: true}" />
+          </th>
+        </tr>
+        <tr>
+          <th scope="col" translate>Training Name</th>
+          <th scope="col" translate>Traning Hour</th>
+          <th scope="col" translate>Description</th>
+          <th scope="col" translate>Pass Point</th>
+          <th scope="col" translate>Is Active</th>
+
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let train of trainList | filter:searchText | paginate: {itemsPerPage: 5, 
+            currentPage: p, id:'p'}; let i=index" class="onhover" (click)="ClickedRow(train)"
+          [class.active]="train.training_ID == HighlightRow">
+          <td (click)="setPlanId(train.training_ID,train.training_Name)">{{ train.training_Name }}</td>
+          <td (click)="setPlanId(train.training_ID,train.training_Name)">{{ train.training_Hour}}</td>
+          <td (click)="setPlanId(train.training_ID,train.training_Name)">{{ train.description}}</td>
+          <td (click)="setPlanId(train.training_ID,train.training_Name)">{{ train.pass_Point}}</td>
+          <td (click)="setPlanId(train.training_ID,train.training_Name)">{{ train.is_Active}}</td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="text-align: center">
+      <div class="row">
+        <div class="col-md-6">
+          <pagination-controls (pageChange)="p=$event" id="p"></pagination-controls>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <h4 translate>Plan Training</h4>
+    <hr>
+    <div *ngIf="openform">
+    <form [formGroup]="serviceService.AddPlanneTraining">
+      <div class="row">
+        <input type="hidden" class="form-control form-control-sm" id="application_Code"
+          formControlName="application_Code">
+        <input type="hidden" class="form-control form-control-sm" id="application_No" formControlName="application_No">
+        <input type="hidden" class="form-control form-control-sm" id="service_Code" formControlName="service_Code">
+        <input type="hidden" class="form-control form-control-sm" id="service_Name" formControlName="service_Name">
+        <input type="hidden" class="form-control form-control-sm" id="organization_code"
+          formControlName="organization_code">
+        <div class="col-md-6 ">
+          <div class="form-group row mt-2">
+            <label for="training_Planed_ID" hidden class="col-sm-4 col-form-label col-form-label-sm" translate>Training Plan
+              ID</label>
+            <div class="col-sm-8">
+              <input type="text" hidden class="form-control form-control-sm" id="training_Planed_ID"
+                formControlName="training_Planed_ID" readonly>
+            </div>
+          </div>
+
+          <!-- Last Name -->
+          <div class="form-group row mt-2">
+            <label for="training_ID"  hidden class="col-sm-4 col-form-label col-form-label-sm" translate>Training ID</label>
+            <div class="col-sm-8">
+              <input type="text" hidden class="form-control form-control-sm" id="training_ID" formControlName="training_ID"
+                readonly required>
+            </div>
+          </div>
+          <div class="form-group row mt-2">
+            <label for="training_Name" class="col-sm-4 col-form-label col-form-label-sm" translate>Training Name</label>
+            <div class="col-sm-8">
+              <input type="text" class="form-control form-control-sm" id="training_Name" formControlName="training_Name"
+                readonly required>
+            </div>
+          </div>
+
+
+          <div class="form-group row mt-2">
+            <label for="application_Start_Date" class="col-sm-4 col-form-label col-form-label-sm" translate>Application
+              Start Date</label>
+            <div class="col-sm-8">
+              <input type="date" min="{{minDate|date:'yyyy-MM-dd'}}" class="form-control form-control-sm"
+                id="application_Start_Date" formControlName="application_Start_Date"
+                [class.is-invalid]="!isValid && serviceService.AddPlanneTraining.controls['application_Start_Date'].value==null">
+            </div>
+          </div>
+          <div class="form-group row mt-2">
+            <label for="application_End_Date" class="col-sm-4 col-form-label col-form-label-sm" translate>Application
+              End Date</label>
+            <div class="col-sm-8">
+              <input type="date" (blur)="compareTwoDates()" min="{{minDate|date:'yyyy-MM-dd'}}"
+                class="form-control form-control-sm" id="application_End_Date" formControlName="application_End_Date"
+                [class.is-invalid]="!isValid && serviceService.AddPlanneTraining.controls['application_End_Date'].value==null">
+              <div *ngIf="error.isError" class="alert alert-danger">
+                {{ error.errorMessage }}
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group row mt-2 ">
+            <label for="innitiative_ID" class="col-sm-4 col-form-label col-form-label-sm" translate>Innitiative
+              ID</label>
+            <div class="col-sm-8 flex">
+              <input type="text" class="form-control form-control-sm" id="innitiative_ID"
+                formControlName="innitiative_ID" readonly
+                [class.is-invalid]="!isValid && serviceService.AddPlanneTraining.controls['innitiative_ID'].value==null">
+              <span class="btn btn-primary btn-primary2 ml-1" (click)="chooseInnitiaive()" translate>Add
+              </span><i class="fa fa-plus"></i>
+            </div>
+          </div>
+      <div class="form-group row mt-2">
+            <label for="training_Provider_ID" class="col-sm-4 col-form-label col-form-label-sm" translate>Training
+              Provider</label>
+            <div class="col-sm-8 flex">
+              <input type="text" class="form-control form-control-sm" id="training_Provider_ID"
+                formControlName="training_Provider_ID" readonly
+                [class.is-invalid]="!isValid && serviceService.AddPlanneTraining.controls['training_Provider_ID'].value==null">
+              <span class="btn btn-primary btn-primary2 ml-1" (click)="chooseProvider()" translate>Add
+              </span><i class="fa fa-plus"></i>
+            </div>
+            <!-- <div class="col-sm-8">
+                <select class="custom-select custom-select-sm" id="training_Provider_ID" formControlName="training_Provider_ID"
+                [class.is-invalid]="!isValid && serviceService.AddPlanneTraining.controls['training_Provider_ID'].value==null">
+                    <ng-container *ngFor="let vendor of vendorList">
+                        <option value="{{ vendor.vendor_ID }}">{{vendor.name}}</option>
+                    </ng-container>
+
+                </select>
+            </div> -->
+          </div>
+          <div class="form-group row mt-2">
+            <label for="location" class="col-sm-4 col-form-label col-form-label-sm" translate>Location</label>
+            <div class="col-sm-8">
+              <input type="text" class="form-control form-control-sm" id="location" formControlName="location"
+                [class.is-invalid]="!isValid && serviceService.AddPlanneTraining.controls['location'].value==null">
+            </div>
+          </div>
+
+        </div>
+        <div class="col-md-6">
+
+          <div class="form-group row mt-2">
+            <label for="training_Start_Date" class="col-sm-4 col-form-label col-form-label-sm" translate>Training Start
+              Date</label>
+            <div class="col-sm-8">
+              <input type="date" (blur)="compareTwoDates1()" 
+                class="form-control form-control-sm" id="training_Start_Date" formControlName="training_Start_Date"
+                [class.is-invalid]="!isValid && serviceService.AddPlanneTraining.controls['training_Start_Date'].value==null">
+              <div *ngIf="error.isError" class="alert alert-danger">
+                {{ error1.errorMessage }}
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group row mt-2">
+            <label for="start_Hour" class="col-sm-4 col-form-label col-form-label-sm" translate>Start Hour</label>
+            <div class="col-sm-8">
+              <input type="time" class="form-control form-control-sm" id="start_Hour" formControlName="start_Hour"
+                [class.is-invalid]="!isValid && serviceService.AddPlanneTraining.controls['start_Hour'].value==null"
+                placeholder="00:00">
+            </div>
+          </div>
+
+          <div class="form-group row mt-2">
+            <label for="end_Hour" class="col-sm-4 col-form-label col-form-label-sm" translate>End Hour</label>
+            <div class="col-sm-8">
+              <input type="time" class="form-control form-control-sm" id="end_Hour" formControlName="end_Hour"
+                [class.is-invalid]="!isValid && serviceService.AddPlanneTraining.controls['end_Hour'].value==null"
+                placeholder="00:00">
+            </div>
+          </div>
+
+         
+
+          <div class="form-group row mt-2">
+            <label for="requrementOf_Tranee" class="col-sm-4 col-form-label col-form-label-sm" translate>Trainee
+              Requirement</label>
+            <div class="col-sm-8">
+              <textarea class="form-control" id="requrementOf_Tranee" rows="3"
+                formControlName="requrementOf_Tranee"></textarea>
+            </div>
+          </div>
+
+          
+
+
+          <div class="form-group row mt-2 float-right">
+            <div class="col-md-12">
+              <button type="button" class="btn btn-primary mr-2" (click)="clearForm()">New</button>
+              <button type="button" class="btn btn-save mr-2" [disabled]="isvalidl" (click)="submitForm()"
+                >{{(operation?'Update':'Save')|translate}}</button>
+              <p-confirmDialog [style]="{width: '50vw'}"></p-confirmDialog>
+              <button type="button" class="btn btn-danger"[disabled]="deleteDisabled" (click)="confirm()" translate>Delete</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+    </div>
+    <table class="table table-bordered">
+
+      <thead class="thead-light">
+        <th><span>Search by</span> <input type="text" class="form-control form-control-sm" style="width:15vw"
+            [placeholder]="'Training name or Location'" [(ngModel)]="searchhText"
+            [ngModelOptions]="{standalone: true}" />
+        </th>
+        <tr>
+          <!-- <th scope="col" translate>Training Plan ID</th> -->
+          <th scope="col" translate>Training Name</th>
+          <th scope="col" translate>Application Start Date</th>
+          <th scope="col" translate>Application End Date</th>
+          <th scope="col" translate>Training Start Date</th>
+          <th scope="col" translate>Start Hour</th>
+          <th scope="col" translate>End Hour</th>
+          <th scope="col" translate>Training Provider</th>
+          <th scope="col" translate>Location</th>
+
+        </tr>
+      </thead>
+     <tbody>
+  <tr *ngFor="let plan of PlannedTrList | filter: searchhText | paginate: { itemsPerPage: 5, currentPage: d, id: 'd' }"
+      class="onhover"
+      (click)="ClickedRow1(plan)"
+      [class.active]="plan.training_Planed_ID == selectedPlanId">
+    <td (click)="selectItem(plan.training_Planed_ID)">{{ plan.training_Name }}</td>
+    <td (click)="selectItem(plan.training_Planed_ID)">{{ plan.application_Start_Date }}</td>
+    <td (click)="selectItem(plan.training_Planed_ID)">{{ plan.application_End_Date }}</td>
+    <td (click)="selectItem(plan.training_Planed_ID)">{{ plan.training_Start_Date }}</td>
+    <td (click)="selectItem(plan.training_Planed_ID)">{{ plan.start_Hour }}</td>
+    <td (click)="selectItem(plan.training_Planed_ID)">{{ plan.end_Hour }}</td>
+    <td (click)="selectItem(plan.training_Planed_ID)">{{ plan.training_Provider_ID }}</td>
+    <td (click)="selectItem(plan.training_Planed_ID)">{{ plan.location }}</td>
+  </tr>
+</tbody>
+    </table>
+    <div style="text-align:center">
+      <div class="row">
+        <div class="col-md-6">
+          <pagination-controls (pageChange)="d=$event" id="d"></pagination-controls>
+        </div>
+
+      </div>
+    </div>

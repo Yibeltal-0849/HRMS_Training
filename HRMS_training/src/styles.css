@@ -1,0 +1,990 @@
+/* You can add global styles to this file, and also import other style files */
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+@import "~primeng/resources/themes/saga-blue/theme.css";
+@import "~primeng/resources/primeng.min.css";
+@import "~primeicons/primeicons.css";
+
+body,html{
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+.float-right{
+  margin-right: 3px;
+  margin-top: 2px;
+}
+.onhover:hover{
+  background-color: rgb(247, 252, 252);
+  cursor: pointer;
+}
+.paginator{
+  font-family: 'Lato', sans-serif;
+  font-size: 15px;
+}
+.is-invalid{
+  border-color: red;
+  }
+.paginator ::ng-deep .ngx-pagination .current {
+  background: rgb(131, 131, 131);
+  border-radius: 4px;
+  padding-left: 9px;
+  padding-right: 9px;
+}
+.flex {
+  display: flex;
+  flex-direction: row;
+}
+
+.paginator ::ng-deep .ngx-pagination a:hover, .ngx-pagination button:hover {
+  background: #d4d4d4;
+  border-radius: 3px;
+  padding-left: 9px;
+  padding-right: 9px;
+  text-decoration: none;
+}
+.table tr.active td {  
+  background-color:green !important;  
+  color: white;  
+} 
+
+.paginator ::ng-deep .ngx-pagination a:focus, .ngx-pagination button:focus {
+  outline: none;
+  background: #d4d4d4;
+}
+.custom-select{
+  height: 45px;
+}
+
+
+/* addddddddddd */
+
+
+tr.active td {
+  background-color: #123456 !important;
+  color: white;
+}
+
+tr.green td {
+  background-color: #2ec800 !important;
+  color: white;
+}
+
+tr.yellow td {
+  background-color: #f1e800 !important;
+  color: black;
+}
+
+tr.red td {
+  background-color: #e12600 !important;
+  color: white;
+}
+
+.tooltip222 {
+  position: relative;
+}
+
+.tooltip222 .tooltiptext222 {
+  visibility: hidden;
+  width: 120px;
+  background-color: black;
+  color: #fff;
+  text-align: center;
+  padding: 5px 0;
+  border-radius: 6px;
+  position: absolute;
+  top: 100%;
+  right: 25%;
+  z-index: 1;
+}
+
+.tooltip222 .tooltiptext222:hover {
+  visibility: visible;
+}
+
+.tooltip222 .tooltiptext2221 {
+  visibility: hidden;
+  width: 500px;
+  background-color: black;
+  color: #fff;
+  text-align: center;
+  padding: 5px 0;
+  border-radius: 6px;
+  position: absolute;
+  top: 100%;
+  right: 25%;
+  z-index: 1;
+}
+
+.tooltip222 .tooltiptext2221:hover {
+  visibility: visible;
+}
+
+.myModal {
+  width: 100%;
+  max-width: 1200px;
+  height: 100%;
+  max-height: 800px;
+}
+
+.holds-the-iframe {
+  background: url("/assets/images/loader.gif") center center no-repeat;
+}
+
+.calendars {
+  background-color: #fff;
+  color: #000;
+  border: 1px solid #444;
+  border-radius: 0.25em;
+  font-family: Arial, Helvetica, Sans-serif;
+  font-size: 90%;
+}
+
+.calendars.calendars-rtl {
+  direction: rtl;
+}
+
+.calendars.calendars-popup {
+  z-index: 1000;
+}
+
+.calendars.calendars-disable {
+  position: absolute;
+  z-index: 100;
+  background-color: white;
+  opacity: 0.5;
+  filter: alpha(opacity=50);
+}
+
+.calendars a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.calendars a.calendars-disabled {
+  color: #888;
+  cursor: auto;
+}
+
+.calendars button {
+  margin: 0.25em;
+  padding: 0.125em 0em;
+  background-color: #fcc;
+  border: none;
+  border-radius: 0.25em;
+  font-weight: bold;
+}
+
+.calendars .calendars-nav,
+.calendars .calendars-ctrl {
+  float: left;
+  width: 100%;
+  background-color: #000;
+  color: #fff;
+  font-size: 90%;
+  font-weight: bold;
+}
+
+.calendars .calendars-ctrl {
+  background-color: #600;
+}
+
+.calendars .calendars-cmd {
+  width: 30%;
+}
+
+.calendars .calendars-cmd:hover {
+  background-color: #777;
+}
+
+.calendars .calendars-ctrl .calendars-cmd:hover {
+  background-color: #f08080;
+}
+
+.calendars .calendars-cmd-prevJump,
+.calendars .calendars-cmd-nextJump {
+  width: 8%;
+}
+
+.calendars a.calendars-cmd {
+  height: 1.5em;
+}
+
+.calendars button.calendars-cmd {
+  text-align: center;
+}
+
+.calendars .calendars-cmd-prev,
+.calendars .calendars-cmd-prevJump,
+.calendars .calendars-cmd-clear {
+  float: left;
+  padding-left: 2%;
+}
+
+.calendars .calendars-cmd-current,
+.calendars .calendars-cmd-today {
+  float: left;
+  width: 35%;
+  text-align: center;
+}
+
+.calendars .calendars-cmd-next,
+.calendars .calendars-cmd-nextJump,
+.calendars .calendars-cmd-close {
+  float: right;
+  padding-right: 2%;
+  text-align: right;
+}
+
+.calendars.calendars-rtl .calendars-cmd-prev,
+.calendars.calendars-rtl .calendars-cmd-prevJump,
+.calendars.calendars-rtl .calendars-cmd-clear {
+  float: right;
+  padding-left: 0%;
+  padding-right: 2%;
+  text-align: right;
+}
+
+.calendars.calendars-rtl .calendars-cmd-current,
+.calendars.calendars-rtl .calendars-cmd-today {
+  float: right;
+}
+
+.calendars.calendars-rtl .calendars-cmd-next,
+.calendars.calendars-rtl .calendars-cmd-nextJump,
+.calendars.calendars-rtl .calendars-cmd-close {
+  float: left;
+  padding-left: 2%;
+  padding-right: 0%;
+  text-align: left;
+}
+
+.calendars .calendars-month-nav {
+  float: left;
+  background-color: #777;
+  text-align: center;
+}
+
+.calendars .calendars-month-nav div {
+  float: left;
+  width: 12.5%;
+  margin: 1%;
+  padding: 1%;
+}
+
+.calendars .calendars-month-nav span {
+  color: #888;
+}
+
+.calendars .calendars-month-row {
+  clear: left;
+}
+
+.calendars .calendars-month {
+  float: left;
+  width: 15em;
+  border: 1px solid #444;
+  text-align: center;
+}
+
+.calendars .calendars-month-header,
+.calendars .calendars-month-header select,
+.calendars .calendars-month-header input {
+  background-color: #444;
+  color: #fff;
+  font-weight: bold;
+}
+
+.calendars .calendars-month-header select,
+.calendars .calendars-month-header input {
+  border: none;
+}
+
+.calendars .calendars-month-year {
+  width: 5.5em;
+}
+
+.calendars .calendars-month-header input {
+  position: absolute;
+  display: none;
+}
+
+.calendars .calendars-month table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.calendars .calendars-month thead {
+  border-bottom: 1px solid #aaa;
+}
+
+.calendars .calendars-month th,
+.calendars .calendars-month td {
+  margin: 0em;
+  padding: 0em;
+  font-weight: normal;
+  text-align: center;
+}
+
+.calendars .calendars-month th {
+  border: 1px solid #777;
+  background-color: #777;
+  color: #fff;
+}
+
+.calendars .calendars-month th a {
+  background-color: #777;
+  color: #fff;
+}
+
+.calendars .calendars-month td {
+  background-color: #eee;
+  border: 1px solid #aaa;
+}
+
+.calendars .calendars-month td.calendars-week {
+  border: 1px solid #777;
+}
+
+.calendars .calendars-month td.calendars-week * {
+  background-color: #777;
+  color: #fff;
+  border: none;
+}
+
+.calendars .calendars-month td a {
+  display: block;
+  width: 100%;
+  padding: 0.125em 0em;
+  background-color: #eee;
+  color: #000;
+  text-decoration: none;
+}
+
+.calendars .calendars-month td span {
+  display: block;
+  width: 100%;
+  padding: 0.125em 0em;
+  color: #888;
+}
+
+.calendars .calendars-month td.calendars-other-month {
+  background-color: #fff;
+}
+
+.calendars .calendars-month td.calendars-weekend {
+  background-color: #ddd;
+}
+
+.calendars .calendars-month td.calendars-today {
+  background-color: #f0c0c0;
+}
+
+.calendars .calendars-month td.calendars-highlight {
+  background-color: #f08080;
+}
+
+.calendars .calendars-month td.calendars-selected {
+  background-color: #777;
+  color: #fff;
+}
+
+.calendars .calendars-month th.calendars-week {
+  background-color: #777;
+  color: #fff;
+}
+
+.calendars .calendars-status {
+  clear: both;
+  background-color: #ddd;
+  text-align: center;
+}
+
+.calendars .calendars-clear-fix {
+  clear: both;
+}
+
+.calendars select {
+  width: 220px;
+  border: 1px solid #939598;
+  background-color: white;
+}
+/* Force PrimeNG dropdown to be visible even if parent CSS overrides */
+.p-dropdown,
+.p-dropdown-panel,
+.p-dropdown-items,
+.p-dropdown-item {
+  background: #fff !important;
+  color: #333 !important;
+  border: 1px solid #ced4da !important;
+}
+
+.p-dropdown .p-inputtext {
+  background: #fff !important;
+  color: #333 !important;
+}
+::ng-deep .my-angular-app .p-table {
+  background-color: white !important;
+}
+.p-dropdown-panel {
+  z-index: 1051 !important;
+}
+/* Global fix for PrimeNG dropdowns and panels */
+.p-dropdown,
+.p-dropdown-panel,
+.p-dropdown-items,
+.p-dropdown-item,
+.p-dropdown .p-inputtext {
+  background: #fff !important;
+  color: #333 !important;
+  border: 1px solid #ced4da !important;
+}
+
+.p-dropdown-panel {
+  z-index: 1051 !important;
+}
+
+.p-dropdown .p-inputtext {
+  background: #fff !important;
+  color: #333 !important;
+}
+/* Global fix for PrimeNG dialog and confirmation text visibility */
+.p-confirm-dialog,
+.p-dialog,
+.p-dialog-content,
+.p-dialog-header,
+.p-dialog-footer {
+  background: #fff !important;
+  color: #333 !important;
+  border-radius: 6px !important;
+  border: 1px solid #ced4da !important;
+  z-index: 2000 !important;
+}
+
+.p-confirm-dialog-message,
+.p-dialog-content,
+.p-dialog-header,
+.p-dialog-footer {
+  color: #333 !important;
+  font-size: 1rem;
+}
+/* Force table headers to be visible and styled, but not bold */
+.p-table thead th,
+.p-datatable thead th,
+.p-table th,
+.p-datatable th,
+.p-table .p-datatable-thead > tr > th,
+.p-datatable .p-datatable-thead > tr > th,
+.p-table .p-datatable-thead th,
+.p-datatable .p-datatable-thead th,
+.p-table .p-datatable-thead,
+.p-datatable .p-datatable-thead,
+.p-table .p-datatable-thead > tr,
+.p-datatable .p-datatable-thead > tr {
+  background: #20c997 !important; /* Your green header */
+  color: #333 !important; /* Dark text */
+  font-weight: normal !important; /* Not bold */
+  text-align: center !important;
+  border: 1px solid #dee2e6 !important;
+  font-size: 1rem !important;
+}
+
+/* Add borders to all table cells */
+.p-table td,
+.p-datatable td {
+  border: 1px solid #dee2e6 !important;
+}
+/* Dialog and table headers: white background, dark text, not bold, subtle border */
+body .p-dialog,
+body .p-confirm-dialog {
+  background: #fff !important;
+  border: 1px solid #ced4da !important;
+  border-radius: 8px !important;
+}
+
+body .p-dialog .p-dialog-header,
+body .p-confirm-dialog .p-dialog-header,
+body .p-dialog .p-dialog-footer,
+body .p-confirm-dialog .p-dialog-footer {
+  background: #fff !important;
+  color: #222 !important;
+  font-weight: normal !important;
+  border-bottom: 1px solid #dee2e6 !important;
+  border-top-left-radius: 8px !important;
+  border-top-right-radius: 8px !important;
+}
+
+body .p-dialog .p-dialog-content,
+body .p-confirm-dialog .p-dialog-content {
+  background: #fff !important;
+  color: #222 !important;
+}
+
+/* Table headers: white, dark text, not bold, subtle border */
+body .p-table thead th,
+body .p-datatable thead th,
+body .p-table th,
+body .p-datatable th,
+body .p-table .p-datatable-thead > tr > th,
+body .p-datatable .p-datatable-thead > tr > th,
+body .p-table .p-datatable-thead th,
+body .p-datatable .p-datatable-thead th,
+body .p-table .p-datatable-thead,
+body .p-datatable .p-datatable-thead,
+body .p-table .p-datatable-thead > tr,
+body .p-datatable .p-datatable-thead > tr {
+  background: #fff !important;
+  color: #222 !important;
+  font-weight: normal !important;
+  text-align: left !important;
+  border: 1px solid #dee2e6 !important;
+  font-size: 1rem !important;
+}
+
+/* Table cell borders */
+body .p-table td,
+body .p-datatable td {
+  border: 1px solid #dee2e6 !important;
+}
+
+/* p-tree: white background, dark text, not bold, subtle border */
+body .p-tree,
+body .p-tree .p-tree-container,
+body .p-tree .p-treenode-content,
+body .p-tree .p-treenode-label,
+body .p-tree .p-treenode {
+  background: #fff !important;
+  color: #222 !important;
+  border: none !important;
+  font-size: 1rem !important;
+  font-weight: normal !important;
+}
+
+/* Highlight selected node with light gray */
+body .p-tree .p-treenode-content.p-highlight,
+body .p-tree .p-treenode-content.p-treenode-selectable.p-highlight {
+  background: #f5f6fa !important;
+  color: #222 !important;
+  border-radius: 6px !important;
+}
+
+/* Remove border from tree container, but keep rounded corners */
+body .p-tree .p-tree-container {
+  border: none !important;
+  border-radius: 8px !important;
+}
+/* Force p-tree node text to be visible and dark, override all */
+body .p-tree .p-treenode-label,
+body .p-tree .p-treenode-content,
+body .p-tree .p-treenode,
+body .p-tree * {
+  color: #222 !important;
+  background: transparent !important;
+  font-size: 1rem !important;
+  font-weight: normal !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.mb-4,
+.text-light .lead,
+.text-light a:not(.btn),
+.text-light a:not(.btn):hover:not(.btn),
+.text-light div:not(.alert),
+.text-light h1,
+.text-light h2,
+.text-light h3,
+.text-light h4,
+.text-light h5,
+.text-light h6,
+.text-light i,
+.text-light label,
+.text-light li,
+.text-light p,
+.text-light span:not(.btn-label) {
+  color: #333 !important;
+}
+.p-dropdown .p-dropdown-trigger-icon {
+  color: #222 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  width: 1em !important;
+  height: 1em !important;
+} /* Place in your component CSS or global styles.css */
+svg,
+.pi,
+.p-dropdown-trigger-icon {
+  fill: currentColor !important;
+  color: #222 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  width: 1em !important;
+  height: 1em !important;
+  display: inline-block !important;
+}
+.input-dropdown-look {
+  background: none !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  cursor: text !important;
+}
+
+/* Ensure department table and paginator are fully visible in dialogs */
+.p-dialog .p-table,
+.p-dialog .p-paginator,
+.p-dialog .p-datatable-wrapper,
+.p-dialog .p-datatable-scrollable-body {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+}
+
+.p-dialog .p-paginator {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  z-index: 1001 !important;
+}
+/* Force PrimeNG paginator and pagination controls to be visible and on top */
+.p-paginator,
+.pagination-controls,
+.p-paginator-bottom {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  height: auto !important;
+  position: relative !important;
+  z-index: 1001 !important;
+}
+/* Force PrimeNG paginator rows-per-page dropdown to be scrollable and always on top */
+body .p-dropdown-panel {
+  max-height: 220px !important; /* Increase if you want more visible options */
+  overflow-y: auto !important;
+  min-width: 80px !important;
+  z-index: 99999 !important;
+  position: fixed !important;
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  background: #fff !important;
+}
+/* Add to your styles.css for smaller, full-width buttons */
+.btn-block {
+  width: 100% !important;
+  font-size: 1em !important;
+  min-width: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 100 !important;
+}
+/* kebede add this */
+.p-dropdown-item {
+  list-style-type: none !important;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
+/* i add that dis shit */
+/* .btn.btn-primary {
+    background-color: #15e65b8c !important;
+    border-color: #0de053!important
+} */
+
+.tabheadercenter {
+  text-align: center !important;
+  font-weight: bold !important;
+}
+.ul {
+  list-style: none !important;
+}
+/* Style the dialog to be full-width and resizable */
+.resizable-dialog .mat-dialog-container {
+  padding: 20px;
+  margin: 0;
+  width: 100%;
+  max-width: 100vw;
+  height: auto;
+  min-height: 200px; /* Minimum height to ensure content is visible */
+  resize: both; /* Enable resizing in both directions */
+  overflow: auto; /* Handle overflow content */
+  box-sizing: border-box;
+}
+
+/* Style the dialog content */
+.dialog-content {
+  padding: 20px;
+}
+
+/* Style buttons in the dialog */
+.dialog-content .float-right button {
+  margin-left: 10px;
+}
+
+/* Style buttons in the main component */
+.float-right button {
+  margin-left: 10px;
+}
+
+.btn.btn-save {
+  background-color: #0a9f3d !important; /* Darker green */
+  border-color: #087f31 !important;
+  color: #fff !important;
+}
+
+/* Optional: Hover/focus styles for better UX */
+.btn.btn-save:hover,
+.btn.btn-save:focus {
+  background-color: #087f31 !important;
+  border-color: #066627 !important;
+  color: #fff !important;
+  box-shadow: 0 0 0 0.2rem rgba(10, 159, 61, 0.25) !important;
+}
+/* Forcefully override DNN or skin styles for primary buttons */
+.dnnForm .btn.btn-primary,
+.dnnEditBasicSettings .btn.btn-primary,
+.btn.btn-primary {
+  background-color: #007bff !important; /* Default Bootstrap blue */
+  border-color: #007bff !important;
+  color: #fff !important;
+}
+
+/* OR: use your custom semi-transparent blue */
+.dnnForm .btn.btn-primary.custom-blue,
+.dnnEditBasicSettings .btn.btn-primary.custom-blue,
+.btn.btn-primary.custom-blue {
+  background-color: #0784eb8c !important; /* Semi-transparent custom blue */
+  border-color: #0e91b9 !important;
+  color: #fff !important;
+}
+.custom-toggle-btn {
+  min-width: 110px;
+  height: 40px;
+  border-radius: 20px;
+  background-color: #007bff;
+  border: none;
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+  padding: 0 15px;
+  gap: 6px;
+}
+
+.custom-toggle-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.custom-toggle-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.action-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+  padding-right: 15px;
+}
+
+.icon-back {
+  font-size: 18px;
+}
+.style-search {
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  color: #6c757d;
+}
+.margin-left-btn {
+  margin-left: 95% !important;
+}
+.hover-grow {
+  transition: all 0.3s ease;
+}
+.hover-grow:hover {
+  transform: scale(1.05);
+  opacity: 0.95;
+}
+.btn-sm {
+  font-size: 0.85rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.3rem;
+  transition: all 0.3s ease;
+}
+
+.btn-sm:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+.gap-2 > * {
+  margin-left: 0.5rem;
+}
+custom-select-wrapper {
+  position: relative !important;
+}
+
+custom-select-wrapper {
+  position: relative !important;
+}
+
+.custom-select-icon {
+  appearance: none !important; /* removes default browser styling */
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D'10'%20height%3D'6'%20viewBox%3D'0%200%2010%206'%20fill%3D'none'%20xmlns%3D'http%3A//www.w3.org/2000/svg'%3E%3Cpath%20d%3D'M1%201L5%205L9%201'%20stroke%3D'%23666'%20stroke-width%3D'2'%20/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 0.75rem center !important;
+  background-size: 10px 6px !important;
+  padding-right: 2rem !important; /* ensure text doesn't overlap icon */
+}
+
+.form-group.row {
+  display: flex !important; /* Use flexbox for centering */
+  justify-content: center !important; /* Center buttons horizontally */
+  align-items: center !important; /* Align vertically */
+  flex-wrap: wrap !important; /* Allow wrapping if needed */
+}
+.btn-narrow-save {
+  padding: 0.5rem 1rem !important; /* Larger padding for a bigger button */
+  font-size: 1rem !important; /* Larger font for readability */
+  line-height: 1.5 !important; /* Standard line height */
+  min-width: 120px !important; /* Larger minimum width */
+  max-width: 150px !important; /* Cap width to prevent over-expansion */
+  white-space: nowrap !important; /* Prevent text wrapping */
+  border-radius: 0.35rem !important; /* Slightly larger rounded corners */
+  transition: all 0.2s ease !important; /* Smooth hover effect */
+  display: inline-block !important; /* Ensure proper rendering */
+}
+.btn-narrow-save:hover {
+  opacity: 0.9 !important; /* Subtle hover effect */
+  transform: scale(0.98) !important; /* Slight shrink on hover */
+}
+.btn-save {
+  background-color: #28a745 !important; /* Vibrant green */
+  color: white !important; /* White text for contrast */
+  border: none !important; /* Clean, borderless design */
+}
+/* Force red border on invalid input */
+.is-invalid {
+  border-color: #dc3545 !important;
+  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25) !important;
+}
+.invalid-feedback {
+  color: #dc3545 !important; /* 🔴 Red text */
+  font-size: 0.875em !important;
+  margin-top: 0.25rem !important;
+  display: block !important;
+}
+
+.invalid-feedbackss {
+  color: #dc3545 !important; /* 🔴 Red text */
+  font-size: 0.875em !important;
+  margin-top: 0.25rem !important;
+  display: block !important;
+}
+
+.p-tabview-nav-content {
+  list-style: none !important;
+}
+
+.wider-checkbox {
+  margin-right: 10px !important; /* Adjust spacing as needed */
+  transform: scale(1.4) !important; /* Scale up the checkbox */
+}
+.wider-checkbox {
+  transform: scale(1.3); /* Makes checkbox bigger */
+}
+::ng-deep .p-dialog .p-dialog-header {
+  justify-content: center !important; /* center header text */
+}
+
+::ng-deep .p-dialog .p-dialog-title {
+  font-weight: bold !important; /* make it bold */
+  text-align: center !important;
+}
+
+.font-whight-tr1 {
+  font-weight: bold !important;
+}
+.tr-light-weight {
+  background-color: #e0e0e0 !important;
+  border: 1px solid #d0d0d0 !important;
+}
+.paginator-btn-wrapper {
+  text-align: right !important;
+  padding-right: 10px;
+}
+.red-trash-icon {
+  color: red !important;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.warning-text {
+  background-color: #ffc107 !important; /* Bootstrap warning yellow */
+}
+
+.text-danger-error{
+  color: rgb(185, 8, 8) !important;
+}
+
+@media screen and (min-width: 576px) {
+  .kkkkk {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+  }
+}
+.center-cent{
+  padding-left: 25% !important;
+}
+.close-btn {
+    position: absolute;
+    top: 10px;
+    left: 90%;
+    border: none;
+    background: transparent;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+:host ::ng-deep .p-fileupload-choose {
+  display: none !important;
+}
+.ngx-pagination .pagination-previous a {
+  
+  background-color: #007bff !important; /* Default Bootstrap blue */
+  border-color: #007bff !important;
+  color: #fff !important;
+  border-radius: 6px;
+  padding: 5px 12px;
+}
+
+/* Style for Next button */
+.ngx-pagination .pagination-next a {
+  
+  background-color: #007bff !important; /* Default Bootstrap blue */
+  border-color: #007bff !important;
+  color: #fff !important;
+  border-radius: 6px;
+  padding: 5px 12px;
+}
+
+/* When disabled */
+.ngx-pagination .pagination-previous.disabled,
+.ngx-pagination .pagination-next.disabled {
+  background-color: #bcd4ebff !important;
+  color:  #fff !important;
+  cursor: not-allowed;
+}
